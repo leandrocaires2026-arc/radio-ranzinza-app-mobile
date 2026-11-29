@@ -74,14 +74,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       pointer-events: none;
     }
 
-    img.layer[data-name="painel_superior"],
-    img.layer[data-name="painel_medio"],
-    img.layer[data-name="painel_imagem"] {
-      object-fit: contain;
+    img.layer[data-name="fundo"] {
+      object-fit: cover;
     }
 
     .panel-box {
@@ -134,102 +132,14 @@
       pointer-events: none;
     }
 
-    /* Autoajuste proporcional das escritas e ícones da Aba 1 */
-    .hud-layer {
-      position: absolute;
-      object-fit: contain;
-      pointer-events: none;
-    }
-
-    .hud-mic-um {
-      top: calc(6.2% + env(safe-area-inset-top, 0px));
-      left: 8.5%;
-      width: 15%;
-      height: 11.5%;
-      z-index: 7;
-    }
-
-    .hud-radio-ranzinza {
-      top: calc(6.6% + env(safe-area-inset-top, 0px));
-      left: 25.5%;
-      width: 64%;
-      height: 5.2%;
-      object-position: left center;
-      z-index: 7;
-    }
-
-    .hud-432hz {
-      top: calc(12.4% + env(safe-area-inset-top, 0px));
-      left: 25.5%;
-      width: 58%;
-      height: 5.2%;
-      object-position: left center;
-      z-index: 7;
-    }
-
-    .hud-now-playing {
-      top: 24.4%;
-      left: 8.5%;
-      width: 48%;
-      height: 4.5%;
-      object-position: left center;
-      z-index: 8;
-    }
-
-    .hud-emissao {
-      top: 29.4%;
-      left: 8.5%;
-      width: 78%;
-      height: 7%;
-      object-position: left center;
-      z-index: 8;
-    }
-
     .onda-sonora {
       position: absolute;
-      top: 38.2%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 68%;
-      max-height: 9%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       z-index: 9;
       pointer-events: none;
-    }
-
-    .hud-playlist {
-      top: 48.6%;
-      left: 6.5%;
-      width: 34%;
-      height: 3.5%;
-      object-position: left center;
-      z-index: 10;
-    }
-
-    .hud-fundo-mic-dois {
-      top: 54.5%;
-      left: 8.5%;
-      width: 15%;
-      height: 9.5%;
-      border-radius: 12px;
-      z-index: 11;
-    }
-
-    .hud-mic-dois {
-      top: 55.6%;
-      left: 10.2%;
-      width: 11.6%;
-      height: 7.3%;
-      z-index: 12;
-    }
-
-    .hud-masterizacao {
-      top: 75.5%;
-      left: 8.5%;
-      width: 82%;
-      height: 9%;
-      object-position: left bottom;
-      z-index: 13;
     }
 
     .wave-zone {
@@ -838,18 +748,18 @@
       <img class="img-robo auto-asset" data-name="imagem_robo" alt="" />
       <img class="layer auto-asset" data-name="painel_imagem" alt="" style="z-index: 6;" />
 
-      <img class="hud-layer hud-mic-um auto-asset" data-name="mic_um" alt="" />
-      <img class="hud-layer hud-radio-ranzinza auto-asset" data-name="radio_ranzinza" alt="" />
-      <img class="hud-layer hud-432hz auto-asset" data-name="432hz_studio" alt="" />
+      <img class="layer auto-asset" data-name="mic_um" alt="" style="z-index: 7;" />
+      <img class="layer auto-asset" data-name="radio_ranzinza" alt="" style="z-index: 7;" />
+      <img class="layer auto-asset" data-name="432hz_studio" alt="" style="z-index: 7;" />
 
-      <img class="hud-layer hud-now-playing auto-asset" data-name="now_playing" alt="" />
-      <img class="hud-layer hud-emissao auto-asset" data-name="emissao_em_sequencia" alt="" />
+      <img class="layer auto-asset" data-name="now_playing" alt="" style="z-index: 8;" />
+      <img class="layer auto-asset" data-name="emissao_em_sequencia" alt="" style="z-index: 8;" />
       <img class="onda-sonora auto-asset" data-name="onda_sonora" alt="" />
 
-      <img class="hud-layer hud-playlist auto-asset" data-name="playlist" alt="" />
-      <img class="hud-layer hud-fundo-mic-dois auto-asset" data-name="fundo_mic_dois" alt="" />
-      <img class="hud-layer hud-mic-dois auto-asset" data-name="mic_dois" alt="" />
-      <img class="hud-layer hud-masterizacao auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" />
+      <img class="layer auto-asset" data-name="playlist" alt="" style="z-index: 10;" />
+      <img class="layer auto-asset" data-name="fundo_mic_dois" alt="" style="z-index: 11;" />
+      <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
+      <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
       <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou pausar rádio online"></button>
     </section>
@@ -1036,8 +946,6 @@
         idx += 1;
         if (idx < exts.length) {
           img.src = `${ASSETS_URL}/${baseName}.${exts[idx]}`;
-        } else {
-          img.style.display = "none";
         }
       });
     });
