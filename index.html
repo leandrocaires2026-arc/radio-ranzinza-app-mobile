@@ -101,27 +101,25 @@
       pointer-events: none;
     }
 
-    /* Barra inferior com os 4 ícones alinhados em porcentagem para telas menores */
+    /* Barra inferior com os 4 ícones grandes e bem proporcionados */
     .bottom-bar-icons {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 3.4%;
-      height: 6.5%;
+      bottom: 0;
+      height: 11.5%;
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 0 5%;
+      padding: 0 4%;
       z-index: 15;
       pointer-events: none;
     }
 
     .bottom-bar-icons img,
     .bottom-bar-icons svg {
-      width: 7.5%;
-      height: 7.5%;
-      min-width: 22px;
-      max-width: 34px;
+      height: 44%;
+      width: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
     }
@@ -169,8 +167,8 @@
     /* Áreas de toque dos 4 botões inferiores */
     .nav-hitbox {
       position: absolute;
-      bottom: 1.5%;
-      height: 9%;
+      bottom: 1%;
+      height: 10%;
       width: 22%;
       background: transparent;
       border: none;
@@ -217,10 +215,16 @@
     <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
     <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
-    <!-- 7. Os 4 ícones da barra inferior alinhados -->
+    <!-- 7. Os 4 ícones da barra inferior grandes e alinhados -->
     <div class="bottom-bar-icons">
       <img class="auto-asset" data-name="icone_home" alt="Início" />
-      <img class="auto-asset" data-name="icone_sintonizar" alt="Sintonizar" />
+      <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" aria-label="Sintonizar">
+        <circle cx="12" cy="12" r="3.2" fill="#ffffff" stroke="none"/>
+        <path d="M7.8 8.2a6 6 0 0 0 0 7.6"/>
+        <path d="M16.2 8.2a6 6 0 0 1 0 7.6"/>
+        <path d="M4.8 5.4a10 10 0 0 0 0 13.2"/>
+        <path d="M19.2 5.4a10 10 0 0 1 0 13.2"/>
+      </svg>
       <img class="auto-asset" data-name="icone_biblioteca" alt="Biblioteca" />
       <svg viewBox="0 0 24 24" fill="#ffffff" aria-label="Perfil">
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
