@@ -201,7 +201,7 @@
       flex-shrink: 0;
     }
 
-    /* Aba 2 — Sala do Ouvinte (Player Contínuo + Chat ao Vivo) */
+    /* Aba 2 — Sala do Ouvinte (Sintonia Online + Chat ao Vivo) */
     .tuner-card {
       display: flex;
       flex-direction: column;
@@ -255,7 +255,7 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: bold;
       flex-shrink: 0;
     }
@@ -719,10 +719,10 @@
       <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
       <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
-      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Iniciar ou pausar transmissão"></button>
+      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou dessintonizar rádio"></button>
     </section>
 
-    <!-- ==================== ABA 2: SALA DO OUVINTE (REPRODUÇÃO CONTÍNUA + CHAT AO VIVO) ==================== -->
+    <!-- ==================== ABA 2: SALA DO OUVINTE (SINTONIA ONLINE + CHAT AO VIVO) ==================== -->
     <section class="tab-view" id="tab-sala-ouvinte">
       <div class="subpage-wrap">
         <div class="card mini-header">
@@ -730,7 +730,7 @@
             <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08a6.993 6.993 0 0 0 5.91-5.78c.1-.6-.39-1.14-1-1.14z"/></svg>
             <div>
               <div class="mini-header-title">SALA DO OUVINTE</div>
-              <div class="mini-header-sub">Rádio contínua 432Hz + Chat ao vivo</div>
+              <div class="mini-header-sub">Rádio online 432Hz + Chat ao vivo</div>
             </div>
           </div>
           <span class="live-pill">● LIVE</span>
@@ -739,12 +739,12 @@
         <div class="card tuner-card">
           <div class="tuner-top-row">
             <div class="tuner-track-box">
-              <span class="freq-badge" id="tunerStateLabel">● PRONTO PARA INICIAR • 432 Hz</span>
-              <div class="now-track-name" id="tunerTrackTitle">CARREGANDO GRADE...</div>
+              <span class="freq-badge" id="tunerStateLabel">● AGUARDANDO SINTONIA • 432 Hz</span>
+              <div class="now-track-name" id="tunerTrackTitle">RÁDIO RANZINZA ONLINE</div>
             </div>
-            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Iniciar ou Pausar transmissão">
+            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Sintonizar ou sair da sintonia">
               <span id="playBtnIcon">▶</span>
-              <span id="playBtnText">INICIAR</span>
+              <span id="playBtnText">SINTONIZAR</span>
             </button>
           </div>
 
@@ -892,8 +892,8 @@
     <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
     <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
 
-    <!-- Player único persistente para tocar continuamente e em segundo plano -->
-    <audio id="radioAudio" preload="auto" playsinline></audio>
+    <!-- Player único persistente para seguir a transmissão online -->
+    <audio id="radioAudio" preload="none" playsinline></audio>
   </div>
 
   <script>
@@ -915,7 +915,7 @@
       });
     });
 
-    /* 2. Alternância entre as 4 abas (o áudio continua tocando normalmente) */
+    /* 2. Alternância entre as 4 abas */
     const tabs = {
       home: document.getElementById("tab-home"),
       sala: document.getElementById("tab-sala-ouvinte"),
@@ -940,10 +940,11 @@
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* 3. Grade completa sem duplicatas/cópias (1), (2), etc. */
+    /* 3. Grade completa sem duplicatas (usada na Biblioteca informativa e na sequência online) */
     const SITE_BASE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza";
     const PLAYLIST_JSON_URL = `${SITE_BASE_URL}/playlist.json`;
     let AUDIO_BASE = SITE_BASE_URL;
+    let streamUrlDirect = "";
 
     const fallbackTracks = [
       { title: "A Chave", artist: "RANZINZA", file: "A CHAVE.mp3", block: "432Hz Studio" },
@@ -999,7 +1000,8 @@
     ];
 
     let tracks = [...fallbackTracks];
-    let currentIndex = 0;
+    let isTuned = false;
+    let activeLiveIndex = null;
     let wakeLockSentinel = null;
 
     const audio = document.getElementById("radioAudio");
@@ -1034,21 +1036,28 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* Mantém sessão de mídia ativa no Android para segundo plano e controles de notificação */
-    function atualizarMediaSessionAndroid(track) {
-      if (!("mediaSession" in navigator) || !track) return;
+    /* Calcula a faixa estabelecida pela grade online de forma contínua para os ouvintes */
+    function calcularFaixaEstabelecidaNaGrade() {
+      if (!tracks.length) return 0;
+      const agoraSegundos = Math.floor(Date.now() / 1000);
+      const duracaoMediaPorFaixa = 210;
+      return Math.floor(agoraSegundos / duracaoMediaPorFaixa) % tracks.length;
+    }
+
+    function atualizarMediaSessionAndroid() {
+      if (!("mediaSession" in navigator)) return;
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: track.title,
-          artist: track.artist || "RANZINZA",
-          album: "Rádio Ranzinza — 432Hz Studio"
+          title: "Rádio Ranzinza — 432Hz Studio",
+          artist: "RANZINZA",
+          album: "Transmissão Online"
         });
-        navigator.mediaSession.playbackState = audio.paused ? "paused" : "playing";
+        navigator.mediaSession.playbackState = isTuned && !audio.paused ? "playing" : "none";
         navigator.mediaSession.setActionHandler("play", () => {
-          toggleRadioTransmission();
+          if (!isTuned) sintonizarRadioOnline();
         });
         navigator.mediaSession.setActionHandler("pause", () => {
-          toggleRadioTransmission();
+          if (isTuned) dessintonizarRadioOnline();
         });
       } catch {
         /* Ignora se o WebView não suportar algum metadado */
@@ -1069,121 +1078,146 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && !audio.paused) {
+      if (document.visibilityState === "visible" && isTuned && !audio.paused) {
         solicitarWakeLock();
       }
     });
 
-    /* Aba Biblioteca puramente informativa: ordem, música e artista */
+    /* Aba Biblioteca puramente informativa: ordem, música e artista (sem mostrar faixa antes de sintonizar) */
     function renderBibliotecaInformativa() {
       playlistContainer.innerHTML = "";
       tracks.forEach((track, idx) => {
-        const isCurrent = idx === currentIndex && !audio.paused && !!audio.src;
+        const isCurrentLive = isTuned && idx === activeLiveIndex && !audio.paused;
         const artistaNome = track.artist || "RANZINZA";
         const row = document.createElement("div");
-        row.className = "track-item" + (isCurrent ? " playing" : "");
+        row.className = "track-item" + (isCurrentLive ? " playing" : "");
         row.innerHTML = `
           <span class="track-order">#${idx + 1}</span>
           <div class="track-info">
             <span class="track-title">${escapeHtml(track.title)}</span>
             <span class="track-sub">Artista: ${escapeHtml(artistaNome)}${track.block ? ` • ${escapeHtml(track.block)}` : ""}</span>
           </div>
-          <span class="track-badge">${isCurrent ? "NO AR" : `ORDEM ${idx + 1}`}</span>
+          <span class="track-badge">${isCurrentLive ? "SINTONIZADO" : `ORDEM ${idx + 1}`}</span>
         `;
         playlistContainer.appendChild(row);
       });
     }
 
-    function updatePlayerUI() {
-      const current = tracks[currentIndex] || { title: "RÁDIO RANZINZA", artist: "RANZINZA" };
-      tunerTrackTitle.textContent = current.title;
-      const isPlaying = !audio.paused && !!audio.src;
-      playBtnIcon.textContent = isPlaying ? "⏸" : "▶";
-      playBtnText.textContent = isPlaying ? "PAUSAR" : "INICIAR";
-      tunerStateLabel.textContent = isPlaying
-        ? "● AO VIVO EM SEQUÊNCIA • 432 Hz"
-        : "● TRANSMISSÃO PAUSADA • 432 Hz";
+    function updateTunerUI() {
       atualizarContadorFaixas();
-      renderBibliotecaInformativa();
-      atualizarMediaSessionAndroid(current);
-    }
-
-    function resolverUrlFaixa(track) {
-      const baseLimpa = AUDIO_BASE.replace(/\/+$/, "");
-      const arquivoLimpo = String(track.file || "").replace(/^\/+/, "");
-      return `${baseLimpa}/${encodeURIComponent(arquivoLimpo)}`;
-    }
-
-    async function tocarSequenciaAtual() {
-      if (!tracks.length) return;
-      currentIndex = ((currentIndex % tracks.length) + tracks.length) % tracks.length;
-      const track = tracks[currentIndex];
-      audio.src = resolverUrlFaixa(track);
-
-      try {
-        await audio.play();
-        await solicitarWakeLock();
-        showToast(`No ar: ${track.title}`);
-      } catch {
-        showToast("Erro ao iniciar transmissão");
-      }
-      updatePlayerUI();
-    }
-
-    async function toggleRadioTransmission() {
-      if (!tracks.length) return;
-      if (!audio.src) {
-        await tocarSequenciaAtual();
-        return;
-      }
-      if (audio.paused) {
-        try {
-          await audio.play();
-          await solicitarWakeLock();
-          showToast(`No ar: ${tracks[currentIndex].title}`);
-        } catch {
-          showToast("Erro ao iniciar transmissão");
-        }
+      if (!isTuned) {
+        tunerStateLabel.textContent = "● AGUARDANDO SINTONIA • 432 Hz";
+        tunerTrackTitle.textContent = "RÁDIO RANZINZA ONLINE";
+        playBtnIcon.textContent = "▶";
+        playBtnText.textContent = "SINTONIZAR";
       } else {
-        audio.pause();
-        showToast("Transmissão pausada");
+        tunerStateLabel.textContent = "● SINTONIZADO NA RÁDIO • 432 Hz";
+        tunerTrackTitle.textContent = "TRANSMISSÃO CONTÍNUA ATIVA";
+        playBtnIcon.textContent = "■";
+        playBtnText.textContent = "SAIR";
       }
-      updatePlayerUI();
+      renderBibliotecaInformativa();
+      atualizarMediaSessionAndroid();
     }
 
-    async function carregarGradeOficial() {
+    async function consultarGradeOnline() {
       try {
-        const res = await fetch(`${PLAYLIST_JSON_URL}?t=${Date.now()}`);
+        const res = await fetch(`${PLAYLIST_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Grade remota indisponível");
         const data = await res.json();
+        if (typeof data.streamUrl === "string" && data.streamUrl.trim()) {
+          streamUrlDirect = data.streamUrl.trim();
+        }
         if (data.audioBase && !String(data.audioBase).includes("raw.githubusercontent.com")) {
           AUDIO_BASE = data.audioBase;
-        } else {
-          AUDIO_BASE = SITE_BASE_URL;
         }
         if (Array.isArray(data.tracks) && data.tracks.length > 0) {
           tracks = data.tracks.map((t) => ({
             ...t,
             artist: t.artist || "RANZINZA"
           }));
-          currentIndex = 0;
         }
+        return true;
       } catch {
-        AUDIO_BASE = SITE_BASE_URL;
-        tracks = [...fallbackTracks];
-        currentIndex = 0;
+        return false;
       }
-      updatePlayerUI();
+    }
+
+    function montarUrlTransmissao(index) {
+      if (streamUrlDirect) {
+        return streamUrlDirect;
+      }
+      const track = tracks[index] || fallbackTracks[0];
+      const baseLimpa = AUDIO_BASE.replace(/\/+$/, "");
+      const arquivoLimpo = String(track.file || "").replace(/^\/+/, "");
+      return `${baseLimpa}/${encodeURIComponent(arquivoLimpo)}`;
+    }
+
+    async function reproduzirFaixaDaGrade(index) {
+      if (!isTuned || !tracks.length) return;
+      activeLiveIndex = ((index % tracks.length) + tracks.length) % tracks.length;
+      audio.src = montarUrlTransmissao(activeLiveIndex);
+      try {
+        await audio.play();
+        await solicitarWakeLock();
+        updateTunerUI();
+      } catch {
+        isTuned = false;
+        activeLiveIndex = null;
+        audio.removeAttribute("src");
+        audio.load();
+        updateTunerUI();
+        showToast("Transmissão online indisponível no momento");
+      }
+    }
+
+    async function sintonizarRadioOnline() {
+      showToast("Sincronizando com a rádio online...");
+      const gradeDisponivel = await consultarGradeOnline();
+      if (!gradeDisponivel && !streamUrlDirect) {
+        showToast("Sem conexão com a grade da rádio");
+        return;
+      }
+      isTuned = true;
+      const faixaDaHora = calcularFaixaEstabelecidaNaGrade();
+      await reproduzirFaixaDaGrade(faixaDaHora);
+      if (isTuned) {
+        showToast("Sintonizado na Rádio Ranzinza");
+      }
+    }
+
+    function dessintonizarRadioOnline() {
+      isTuned = false;
+      activeLiveIndex = null;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+      updateTunerUI();
+      showToast("Fora de sintonia");
+    }
+
+    async function toggleRadioTransmission() {
+      if (!isTuned) {
+        await sintonizarRadioOnline();
+      } else {
+        dessintonizarRadioOnline();
+      }
     }
 
     document.getElementById("toggleAudioBtn").addEventListener("click", toggleRadioTransmission);
     mainPlayBtn.addEventListener("click", toggleRadioTransmission);
 
-    /* Avança automaticamente apenas quando a faixa atual termina */
+    /* Quando uma faixa termina, segue a próxima estabelecida na grade */
     audio.addEventListener("ended", () => {
-      if (!tracks.length) return;
-      currentIndex = (currentIndex + 1) % tracks.length;
-      tocarSequenciaAtual();
+      if (!isTuned || !tracks.length) return;
+      const proxima = typeof activeLiveIndex === "number"
+        ? (activeLiveIndex + 1) % tracks.length
+        : calcularFaixaEstabelecidaNaGrade();
+      reproduzirFaixaDaGrade(proxima);
     });
 
     /* Controle de volume */
@@ -1224,7 +1258,7 @@
     let localLiveMessages = [
       {
         autor: "📻 Rádio Ranzinza (Host)",
-        texto: "Bem-vindo à Sala do Ouvinte! A rádio toca em sequência contínua a 432Hz.",
+        texto: "Bem-vindo à Sala do Ouvinte! Clique em Sintonizar para acompanhar a rádio online a 432Hz.",
         isHost: true
       }
     ];
@@ -1360,7 +1394,7 @@
       }
     });
 
-    carregarGradeOficial();
+    updateTunerUI();
     iniciarListenerChatLive();
   </script>
 </body>
