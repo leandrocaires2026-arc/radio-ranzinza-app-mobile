@@ -23,7 +23,7 @@
       background: #05070a;
       display: flex;
       justify-content: center;
-      align-items: stretch;
+      align-items: center;
       width: 100%;
       height: 100%;
       min-height: 100dvh;
@@ -39,16 +39,9 @@
       min-height: 100%;
       overflow: hidden;
       background: #141619;
-      border-radius: 0;
-      box-shadow: none;
-      container-type: size;
     }
 
     @media (min-width: 600px) {
-      html, body {
-        align-items: center;
-      }
-
       .stage {
         width: min(430px, 100vw);
         height: min(920px, 100dvh);
@@ -69,7 +62,28 @@
       display: block;
     }
 
-    /* ================= ABA 1 (AUTOAJUSTE E ESCALA POR SMARTPHONE) ================= */
+    /* ================= ABA 1: AUTOAJUSTE PROPORCIONAL POR DISPLAY ================= */
+    .display-fit-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .display-canvas {
+      --base-w: 412;
+      --base-h: 915;
+      --fit-scale: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--base-w) * 1px);
+      height: calc(var(--base-h) * 1px);
+      transform: translate(-50%, -50%) scale(var(--fit-scale));
+      transform-origin: center center;
+    }
+
     .layer {
       position: absolute;
       inset: 0;
@@ -81,30 +95,28 @@
 
     .panel-box {
       position: absolute;
-      left: 5.5%;
-      right: 5.5%;
-      width: 89%;
+      left: 23px;
+      width: 366px;
       background: #0b0f17;
-      border-radius: clamp(14px, 4.2vw, 22px);
+      border-radius: 18px;
       pointer-events: none;
     }
 
     .panel-top-box {
-      top: calc(4.5% + env(safe-area-inset-top, 0px));
-      height: 15.5%;
+      top: 41px;
+      height: 142px;
       z-index: 2;
     }
 
     .panel-mid-box {
-      top: 22.5%;
-      height: 25.5%;
+      top: 206px;
+      height: 233px;
       z-index: 2;
     }
 
     .panel-bottom-box {
       position: absolute;
       left: 0;
-      right: 0;
       bottom: 0;
       width: 100%;
       height: calc(11.5% + env(safe-area-inset-bottom, 0px));
@@ -117,130 +129,120 @@
 
     .img-robo {
       position: absolute;
-      left: 5.5%;
-      right: 5.5%;
-      top: 52.5%;
-      width: 89%;
-      height: 33.5%;
+      left: 23px;
+      top: 480px;
+      width: 366px;
+      height: 306px;
       object-fit: cover;
-      border-radius: clamp(14px, 4.2vw, 22px);
+      border-radius: 18px;
       background: #2b1810;
       z-index: 5;
       pointer-events: none;
     }
 
-    /* Camadas de escrita e ícones dimensionadas em escala dinâmica para o aparelho */
-    .hud-scale {
+    /* Camadas de escrita e ícones com posição e escala relativas fixas no display-canvas */
+    .hud-layer {
       position: absolute;
       object-fit: contain;
       pointer-events: none;
-      transform-origin: left center;
     }
 
     .hud-mic-um {
-      top: calc(5.8% + env(safe-area-inset-top, 0px));
-      left: 7.5%;
-      width: 17%;
-      height: 12.5%;
+      top: 54px;
+      left: 32px;
+      width: 70px;
+      height: 114px;
       z-index: 7;
     }
 
     .hud-radio-ranzinza {
-      top: calc(6.2% + env(safe-area-inset-top, 0px));
-      left: 26%;
-      width: 66%;
-      height: 6.2%;
+      top: 58px;
+      left: 112px;
+      width: 264px;
+      height: 54px;
       object-position: left center;
-      transform: scale(clamp(1, 0.28vw, 1.35));
       z-index: 7;
     }
 
     .hud-432hz {
-      top: calc(12.2% + env(safe-area-inset-top, 0px));
-      left: 26%;
-      width: 62%;
-      height: 6%;
+      top: 114px;
+      left: 112px;
+      width: 248px;
+      height: 52px;
       object-position: left center;
-      transform: scale(clamp(1, 0.28vw, 1.35));
       z-index: 7;
     }
 
     .hud-now-playing {
-      top: 24%;
-      left: 8%;
-      width: 56%;
-      height: 5.2%;
+      top: 220px;
+      left: 34px;
+      width: 220px;
+      height: 46px;
       object-position: left center;
-      transform: scale(clamp(1, 0.28vw, 1.35));
       z-index: 8;
     }
 
     .hud-emissao {
-      top: 29.5%;
-      left: 8%;
-      width: 82%;
-      height: 7.2%;
+      top: 270px;
+      left: 34px;
+      width: 338px;
+      height: 62px;
       object-position: left center;
-      transform: scale(clamp(1, 0.26vw, 1.3));
       z-index: 8;
     }
 
     .onda-sonora {
       position: absolute;
-      top: 37.8%;
-      left: 50%;
-      transform: translateX(-50%) scale(clamp(0.95, 0.26vw, 1.25));
-      width: 78%;
-      height: 9.2%;
+      top: 344px;
+      left: 52px;
+      width: 308px;
+      height: 82px;
       object-fit: contain;
       z-index: 9;
       pointer-events: none;
     }
 
     .hud-playlist {
-      top: 48.3%;
-      left: 6%;
-      width: 42%;
-      height: 3.8%;
+      top: 444px;
+      left: 25px;
+      width: 170px;
+      height: 32px;
       object-position: left center;
-      transform: scale(clamp(1, 0.26vw, 1.25));
       z-index: 10;
     }
 
     .hud-fundo-mic-dois {
-      top: 54.5%;
-      left: 8%;
-      width: 17%;
-      height: 10.5%;
+      top: 498px;
+      left: 34px;
+      width: 70px;
+      height: 94px;
       border-radius: 14px;
       z-index: 11;
     }
 
     .hud-mic-dois {
-      top: 55.6%;
-      left: 9.8%;
-      width: 13.4%;
-      height: 8.3%;
+      top: 508px;
+      left: 41px;
+      width: 56px;
+      height: 74px;
       z-index: 12;
     }
 
     .hud-masterizacao {
-      top: 74.5%;
-      left: 8%;
-      width: 84%;
-      height: 10.5%;
+      top: 682px;
+      left: 34px;
+      width: 344px;
+      height: 92px;
       object-position: left bottom;
-      transform: scale(clamp(1, 0.26vw, 1.25));
-      transform-origin: left bottom;
       z-index: 13;
     }
 
     .wave-zone {
       position: absolute;
-      left: 12%;
-      right: 12%;
-      top: 37%;
-      height: 8%;
+      left: 52px;
+      top: 342px;
+      width: 308px;
+      height: 86px;
       background: transparent;
       border: none;
       border-radius: 999px;
@@ -828,29 +830,33 @@
 </head>
 <body>
   <div class="stage" id="appStage">
-    <img class="layer auto-asset" data-name="fundo" alt="" style="z-index: 1;" />
-
     <!-- ==================== ABA 1: INÍCIO ==================== -->
     <section class="tab-view active" id="tab-home">
-      <div class="panel-box panel-top-box"></div>
-      <div class="panel-box panel-mid-box"></div>
+      <div class="display-fit-wrapper" id="homeFitWrapper">
+        <div class="display-canvas" id="homeDisplayCanvas">
+          <img class="layer auto-asset" data-name="fundo" alt="" style="z-index: 1;" />
 
-      <img class="hud-scale hud-mic-um auto-asset" data-name="mic_um" alt="" />
-      <img class="hud-scale hud-radio-ranzinza auto-asset" data-name="radio_ranzinza" alt="" />
-      <img class="hud-scale hud-432hz auto-asset" data-name="432hz_studio" alt="" />
+          <div class="panel-box panel-top-box"></div>
+          <div class="panel-box panel-mid-box"></div>
 
-      <img class="hud-scale hud-now-playing auto-asset" data-name="now_playing" alt="" />
-      <img class="hud-scale hud-emissao auto-asset" data-name="emissao_em_sequencia" alt="" />
-      <img class="onda-sonora auto-asset" data-name="onda_sonora" alt="" />
+          <img class="hud-layer hud-mic-um auto-asset" data-name="mic_um" alt="" />
+          <img class="hud-layer hud-radio-ranzinza auto-asset" data-name="radio_ranzinza" alt="" />
+          <img class="hud-layer hud-432hz auto-asset" data-name="432hz_studio" alt="" />
 
-      <img class="hud-scale hud-playlist auto-asset" data-name="playlist" alt="" />
+          <img class="hud-layer hud-now-playing auto-asset" data-name="now_playing" alt="" />
+          <img class="hud-layer hud-emissao auto-asset" data-name="emissao_em_sequencia" alt="" />
+          <img class="onda-sonora auto-asset" data-name="onda_sonora" alt="" />
 
-      <img class="img-robo auto-asset" data-name="imagem_robo" alt="" />
-      <img class="hud-scale hud-fundo-mic-dois auto-asset" data-name="fundo_mic_dois" alt="" />
-      <img class="hud-scale hud-mic-dois auto-asset" data-name="mic_dois" alt="" />
-      <img class="hud-scale hud-masterizacao auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" />
+          <img class="hud-layer hud-playlist auto-asset" data-name="playlist" alt="" />
 
-      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou pausar rádio online"></button>
+          <img class="img-robo auto-asset" data-name="imagem_robo" alt="" />
+          <img class="hud-layer hud-fundo-mic-dois auto-asset" data-name="fundo_mic_dois" alt="" />
+          <img class="hud-layer hud-mic-dois auto-asset" data-name="mic_dois" alt="" />
+          <img class="hud-layer hud-masterizacao auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" />
+
+          <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou pausar rádio online"></button>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== ABA 2: SALA DO OUVINTE ==================== -->
@@ -1039,17 +1045,27 @@
       });
     });
 
-    /* Autoajuste de escala da Aba 1 conforme largura e proporção do smartphone */
-    const appStage = document.getElementById("appStage");
-    function autoAjustarEscalaSmartphone() {
-      if (!appStage) return;
-      const rect = appStage.getBoundingClientRect();
-      const baseRef = 390;
-      const ratio = Math.max(0.85, Math.min(1.65, rect.width / baseRef));
-      appStage.style.setProperty("--phone-scale", ratio.toFixed(3));
+    /* Autoajuste de escala e posição relativa da Aba 1 para qualquer tamanho de display */
+    const homeFitWrapper = document.getElementById("homeFitWrapper");
+    const homeDisplayCanvas = document.getElementById("homeDisplayCanvas");
+
+    function atualizarEscalaDisplayRelativa() {
+      if (!homeFitWrapper || !homeDisplayCanvas) return;
+      const rect = homeFitWrapper.getBoundingClientRect();
+      const baseW = 412;
+      const baseH = 915;
+      const availW = Math.max(240, rect.width);
+      const availH = Math.max(420, rect.height - (rect.height * 0.115));
+      const scale = Math.min(availW / baseW, availH / baseH);
+      homeDisplayCanvas.style.setProperty("--fit-scale", scale.toFixed(4));
+      homeDisplayCanvas.style.top = `${Math.max(0, (rect.height - (rect.height * 0.115)) * 0.5)}px`;
     }
-    window.addEventListener("resize", autoAjustarEscalaSmartphone);
-    autoAjustarEscalaSmartphone();
+
+    window.addEventListener("resize", atualizarEscalaDisplayRelativa);
+    if (typeof ResizeObserver !== "undefined" && homeFitWrapper) {
+      new ResizeObserver(atualizarEscalaDisplayRelativa).observe(homeFitWrapper);
+    }
+    atualizarEscalaDisplayRelativa();
 
     const tabs = {
       home: document.getElementById("tab-home"),
@@ -1065,6 +1081,9 @@
       document.querySelectorAll(".nav-icon-slot").forEach((slot) => {
         slot.classList.toggle("active-tab", slot.dataset.tabIcon === tabKey);
       });
+      if (tabKey === "home") {
+        atualizarEscalaDisplayRelativa();
+      }
     }
 
     document.getElementById("btnHome").addEventListener("click", () => switchTab("home"));
