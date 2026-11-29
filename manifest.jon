@@ -1,1 +1,16 @@
-
+{
+  "name": "Rádio Ranzinza — 432Hz Studio",
+  "short_name": "Rádio Ranzinza",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05070a",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza-app-mobile/main/assets/imagem_robo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
