@@ -16,19 +16,19 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* Proporção equilibrada (menos esticada na vertical) */
+    /* Proporção original da arte, adaptável a telas menores e maiores */
     .stage {
       position: relative;
-      width: min(94vw, 410px);
-      aspect-ratio: 9 / 18.5;
-      max-height: 96vh;
+      height: min(96dvh, calc(100vw * 19.5 / 9));
+      aspect-ratio: 9 / 19.5;
       overflow: hidden;
       background: #141619;
-      border-radius: 32px;
+      border-radius: clamp(16px, 5vw, 32px);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
     }
 
@@ -48,7 +48,7 @@
       left: 5.5%;
       right: 5.5%;
       background: #0b0f17;
-      border-radius: 22px;
+      border-radius: 5.5%;
       pointer-events: none;
     }
 
@@ -82,7 +82,7 @@
       width: 89%;
       height: 33.5%;
       object-fit: cover;
-      border-radius: 22px;
+      border-radius: 5.5%;
       background: #2b1810;
       z-index: 5;
       pointer-events: none;
@@ -101,31 +101,29 @@
       pointer-events: none;
     }
 
-    /* Ícones da barra inferior alinhados na mesma linha */
-    .nav-icon-crop {
+    /* Barra inferior com os 4 ícones alinhados em porcentagem para telas menores */
+    .bottom-bar-icons {
       position: absolute;
+      left: 0;
+      right: 0;
       bottom: 3.4%;
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
+      height: 6.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 5%;
       z-index: 15;
       pointer-events: none;
-      transform: translateX(-50%);
     }
 
-    #iconHomeCrop { left: 14.5%; }
-    #iconBibliotecaCrop { left: 61.5%; }
-
-    /* 4º ícone: Perfil (canto inferior direito, idêntico à arte) */
-    .icon-perfil-svg {
-      position: absolute;
-      bottom: 3.3%;
-      left: 85.5%;
-      width: 32px;
-      height: 32px;
-      transform: translateX(-50%);
-      z-index: 15;
-      pointer-events: none;
+    .bottom-bar-icons img,
+    .bottom-bar-icons svg {
+      width: 7.5%;
+      height: 7.5%;
+      min-width: 22px;
+      max-width: 34px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
     }
 
     /* Área clicável invisível sobre a onda sonora para Play/Pause */
@@ -173,15 +171,15 @@
       position: absolute;
       bottom: 1.5%;
       height: 9%;
-      width: 21%;
+      width: 22%;
       background: transparent;
       border: none;
       cursor: pointer;
       z-index: 25;
     }
 
-    #btnHome { left: 4%; }
-    #btnSintonizar { left: 28%; }
+    #btnHome { left: 3%; }
+    #btnSintonizar { left: 27%; }
     #btnBiblioteca { left: 51%; }
     #btnPerfil { left: 75%; }
   </style>
@@ -219,13 +217,15 @@
     <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
     <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
-    <!-- 7. Os 4 ícones da barra inferior -->
-    <img class="nav-icon-crop auto-asset" id="iconHomeCrop" data-name="icone_home" alt="Início" />
-    <img class="layer auto-asset" data-name="icone_sintonizar" alt="Sintonizar" style="z-index: 14;" />
-    <img class="nav-icon-crop auto-asset" id="iconBibliotecaCrop" data-name="icone_biblioteca" alt="Biblioteca" />
-    <svg class="icon-perfil-svg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
-    </svg>
+    <!-- 7. Os 4 ícones da barra inferior alinhados -->
+    <div class="bottom-bar-icons">
+      <img class="auto-asset" data-name="icone_home" alt="Início" />
+      <img class="auto-asset" data-name="icone_sintonizar" alt="Sintonizar" />
+      <img class="auto-asset" data-name="icone_biblioteca" alt="Biblioteca" />
+      <svg viewBox="0 0 24 24" fill="#ffffff" aria-label="Perfil">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+      </svg>
+    </div>
 
     <!-- Controle de reprodução sobre a onda sonora -->
     <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio"></button>
