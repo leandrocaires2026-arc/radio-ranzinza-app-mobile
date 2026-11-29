@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f17" />
   <title>Rádio Ranzinza — 432Hz Studio</title>
   <link rel="manifest" href="./manifest.json" />
@@ -23,25 +23,35 @@
       background: #05070a;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: stretch;
+      width: 100%;
       min-height: 100dvh;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
     }
 
-    /* Palco mobile proporcional adaptável a qualquer tela */
+    /* Autoajuste responsivo: ocupa bem a largura da tela sem ficar estreito */
     .stage {
       position: relative;
-      height: min(96dvh, calc(100vw * 19.5 / 9));
-      aspect-ratio: 9 / 19.5;
+      width: 100%;
+      max-width: 540px;
+      height: 100dvh;
+      margin: 0 auto;
       overflow: hidden;
       background: #141619;
-      border-radius: clamp(16px, 5vw, 32px);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
     }
 
-    /* Controle de exibição das abas */
+    @media (min-width: 541px) {
+      .stage {
+        height: min(96dvh, 920px);
+        border-radius: 28px;
+        align-self: center;
+      }
+    }
+
+    /* Controle de exibição das 4 abas */
     .tab-view {
       position: absolute;
       inset: 0;
@@ -52,7 +62,7 @@
       display: block;
     }
 
-    /* ================= ABA 1 (ORIGINAL COM CAMADAS SVG) ================= */
+    /* ================= ABA 1 (INÍCIO) ================= */
     .layer {
       position: absolute;
       inset: 0;
@@ -64,15 +74,15 @@
 
     .panel-box {
       position: absolute;
-      left: 5.5%;
-      right: 5.5%;
+      left: 4.5%;
+      right: 4.5%;
       background: #0b0f17;
-      border-radius: 5.5%;
+      border-radius: 22px;
       pointer-events: none;
     }
 
-    .panel-top-box { top: 4.5%; height: 15.5%; z-index: 2; }
-    .panel-mid-box { top: 22.5%; height: 25.5%; z-index: 2; }
+    .panel-top-box { top: 4%; height: 15.5%; z-index: 2; }
+    .panel-mid-box { top: 22%; height: 26%; z-index: 2; }
 
     .panel-bottom-box {
       position: absolute;
@@ -88,13 +98,13 @@
 
     .img-robo {
       position: absolute;
-      left: 5.5%;
-      right: 5.5%;
+      left: 4.5%;
+      right: 4.5%;
       top: 52.5%;
-      width: 89%;
+      width: 91%;
       height: 33.5%;
       object-fit: cover;
-      border-radius: 5.5%;
+      border-radius: 22px;
       background: #2b1810;
       z-index: 5;
       pointer-events: none;
@@ -105,7 +115,7 @@
       top: 38.2%;
       left: 50%;
       transform: translateX(-50%);
-      width: 68%;
+      width: 72%;
       height: auto;
       object-fit: contain;
       z-index: 9;
@@ -114,8 +124,8 @@
 
     .wave-zone {
       position: absolute;
-      left: 12%;
-      right: 12%;
+      left: 10%;
+      right: 10%;
       top: 37%;
       height: 8%;
       background: transparent;
@@ -132,21 +142,22 @@
     /* ================= LAYOUT DAS ABAS INTERNAS ================= */
     .subpage-wrap {
       position: absolute;
-      top: 4.5%;
-      left: 5.5%;
-      right: 5.5%;
-      bottom: 13%;
+      top: 3.5%;
+      left: 4.5%;
+      right: 4.5%;
+      bottom: 12.8%;
       display: flex;
       flex-direction: column;
-      gap: 2.2%;
+      gap: 10px;
       z-index: 5;
+      min-height: 0;
     }
 
     .card {
       background: #0b0f17;
       border-radius: 18px;
-      padding: 4% 5%;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .mini-header {
@@ -154,7 +165,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 3.5% 5%;
+      padding: 10px 14px;
+      flex-shrink: 0;
     }
 
     .mini-header-left {
@@ -172,13 +184,13 @@
 
     .mini-header-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(13px, 2.1dvh, 17px);
+      font-size: clamp(14px, 2.2dvh, 17px);
       font-weight: bold;
       letter-spacing: 0.4px;
     }
 
     .mini-header-sub {
-      font-size: clamp(10.5px, 1.55dvh, 12.5px);
+      font-size: clamp(11px, 1.6dvh, 12.5px);
       color: #cfd8dc;
       margin-top: 2px;
     }
@@ -193,60 +205,64 @@
 
     .section-title {
       color: #00e5ff;
-      font-size: clamp(12.5px, 1.85dvh, 15px);
+      font-size: clamp(12.5px, 1.85dvh, 14.5px);
       font-weight: bold;
+      flex-shrink: 0;
     }
 
-    /* Aba 2 — Sintonizar (Emissão Contínua) */
+    /* Aba 2 — Sala do Ouvinte (Player Automático + Chat Live) */
     .tuner-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 9px;
-      padding: 5.5% 5%;
+      gap: 7px;
+      padding: 11px 14px;
+      flex-shrink: 0;
     }
 
     .freq-badge {
       background: rgba(0, 229, 255, 0.1);
       border: 1px solid rgba(0, 229, 255, 0.35);
       color: #00e5ff;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: clamp(10.5px, 1.5dvh, 12px);
+      font-size: 10.5px;
       font-weight: bold;
     }
 
     .now-track-name {
-      font-size: clamp(13.5px, 2dvh, 16.5px);
+      font-size: clamp(13.5px, 2dvh, 16px);
       font-weight: bold;
       color: #ffffff;
-      min-height: 1.4em;
+      min-height: 1.3em;
     }
 
     .player-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 2px;
+      gap: 10px;
     }
 
     .ctrl-btn.play-main {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
+      padding: 0 18px;
+      height: 40px;
+      border-radius: 999px;
       background: #00e5ff;
       color: #05070a;
       border: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       cursor: pointer;
-      font-size: 20px;
+      font-size: 13px;
+      font-weight: bold;
     }
 
     .ctrl-btn.play-main:active {
-      transform: scale(0.94);
+      transform: scale(0.96);
     }
 
     .volume-row {
@@ -254,7 +270,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-top: 2px;
       font-size: 11px;
       color: #90a4ae;
     }
@@ -265,100 +280,25 @@
       cursor: pointer;
     }
 
-    .channel-item {
-      background: #0b0f17;
-      border: 1px solid #00e5ff;
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #00e5ff;
-      box-shadow: 0 0 8px #00e5ff;
-    }
-
-    /* Aba 3 — Programação / Playlist (Apenas exibição em sequência) */
-    .playlist-scroll {
+    .room-chat-box {
       flex: 1;
-      overflow-y: auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      padding-right: 2px;
-    }
-
-    .playlist-scroll::-webkit-scrollbar,
-    .live-feed::-webkit-scrollbar {
-      width: 3px;
-    }
-
-    .playlist-scroll::-webkit-scrollbar-thumb,
-    .live-feed::-webkit-scrollbar-thumb {
-      background: rgba(0, 229, 255, 0.35);
-      border-radius: 99px;
-    }
-
-    .track-item {
       background: #0b0f17;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 14px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: #ffffff;
+      border-radius: 18px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .track-item.playing {
-      border-color: #00e5ff;
-      background: rgba(0, 229, 255, 0.1);
-    }
-
-    .track-info {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .track-title {
-      font-size: clamp(11.5px, 1.65dvh, 13px);
-      font-weight: bold;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-sub {
-      font-size: 10px;
-      color: #90a4ae;
-      margin-top: 2px;
-    }
-
-    .track-badge {
-      font-size: 9.5px;
-      font-weight: bold;
-      color: #00e5ff;
-      background: rgba(0, 229, 255, 0.12);
-      padding: 4px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    /* Aba 4 — Chat Interativo Estilo Live (TikTok Live) */
     .live-pill {
       background: rgba(0, 229, 255, 0.14);
       border: 1px solid rgba(0, 229, 255, 0.45);
       color: #00e5ff;
       font-size: 10px;
       font-weight: bold;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -366,14 +306,15 @@
     .live-pinned {
       background: rgba(0, 229, 255, 0.08);
       border: 1px solid rgba(0, 229, 255, 0.28);
-      border-radius: 14px;
-      padding: 8px 10px;
-      font-size: 11px;
+      border-radius: 12px;
+      padding: 6px 9px;
+      font-size: 10.5px;
       color: #e0f7fa;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .host-mini-btn {
@@ -393,20 +334,33 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      background: rgba(5, 8, 14, 0.85);
+      gap: 6px;
+      background: rgba(5, 8, 14, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 10px;
+      border-radius: 14px;
+      padding: 8px 10px;
       min-height: 0;
+    }
+
+    .live-feed::-webkit-scrollbar,
+    .playlist-scroll::-webkit-scrollbar,
+    .profile-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .live-feed::-webkit-scrollbar-thumb,
+    .playlist-scroll::-webkit-scrollbar-thumb,
+    .profile-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 229, 255, 0.35);
+      border-radius: 99px;
     }
 
     .live-msg {
       background: rgba(20, 27, 38, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 8px 10px;
-      font-size: 11.5px;
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 11px;
       line-height: 1.35;
     }
 
@@ -426,13 +380,13 @@
     .live-author {
       font-weight: bold;
       color: #00e5ff;
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
     .live-tag {
       font-size: 9px;
       font-weight: bold;
-      padding: 2px 6px;
+      padding: 1.5px 6px;
       border-radius: 999px;
       background: rgba(0, 229, 255, 0.18);
       color: #ffffff;
@@ -442,7 +396,7 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 1px;
+      flex-shrink: 0;
     }
 
     .react-chip {
@@ -450,8 +404,8 @@
       color: #ffffff;
       border: 1px solid rgba(0, 229, 255, 0.28);
       border-radius: 999px;
-      padding: 5px 9px;
-      font-size: 10.5px;
+      padding: 4px 8px;
+      font-size: 10px;
       font-weight: bold;
       cursor: pointer;
       white-space: nowrap;
@@ -462,9 +416,20 @@
       background: rgba(0, 229, 255, 0.2);
     }
 
-    .live-nick-row {
-      display: flex;
+    .live-inputs-grid {
+      display: grid;
+      grid-template-columns: 115px 1fr auto;
       gap: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 390px) {
+      .live-inputs-grid {
+        grid-template-columns: 1fr auto;
+      }
+      #liveNickInput {
+        grid-column: 1 / -1;
+      }
     }
 
     .live-input {
@@ -472,9 +437,9 @@
       background: #06090f;
       color: #ffffff;
       border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 11.5px;
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-size: 11px;
       outline: none;
     }
 
@@ -482,24 +447,103 @@
       border-color: #00e5ff;
     }
 
-    .live-send-row {
-      display: flex;
-      gap: 6px;
-    }
-
     .live-send-btn {
       background: #00e5ff;
       color: #05070a;
       border: none;
-      border-radius: 12px;
-      padding: 0 13px;
-      font-size: 11.5px;
+      border-radius: 11px;
+      padding: 0 12px;
+      font-size: 11px;
       font-weight: bold;
       cursor: pointer;
       flex-shrink: 0;
     }
 
-    /* Aba 5 — Perfil / Estúdio */
+    /* Aba 3 — Biblioteca (Informativa: ordem, música e artista) */
+    .playlist-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+      min-height: 0;
+    }
+
+    .track-item {
+      background: #0b0f17;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 15px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .track-item.playing {
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .track-order {
+      font-size: 11px;
+      font-weight: bold;
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.12);
+      border-radius: 10px;
+      padding: 6px 8px;
+      flex-shrink: 0;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .track-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .track-title {
+      font-size: clamp(12px, 1.75dvh, 13.5px);
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-sub {
+      font-size: 11px;
+      color: #b0bec5;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-badge {
+      font-size: 9.5px;
+      font-weight: bold;
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Aba 4 — Perfil */
+    .profile-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      padding-right: 2px;
+    }
+
     .profile-hero {
       display: flex;
       align-items: center;
@@ -507,12 +551,13 @@
     }
 
     .profile-avatar {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 16px;
       object-fit: cover;
       border: 1.5px solid #00e5ff;
       background: #2b1810;
+      flex-shrink: 0;
     }
 
     .stat-grid {
@@ -526,6 +571,7 @@
       border-radius: 16px;
       padding: 11px;
       text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .stat-num {
@@ -540,21 +586,35 @@
       margin-top: 2px;
     }
 
-    .setting-row {
+    .info-list {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      padding: 3px 0;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
     }
 
-    .status-pill {
-      background: #00e5ff;
-      color: #05070a;
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 10.5px;
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(5, 8, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .info-key {
+      font-size: 10px;
+      color: #90a4ae;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .info-val {
+      font-size: 12px;
+      color: #ffffff;
       font-weight: bold;
+      word-break: break-word;
     }
 
     /* Toast global */
@@ -580,7 +640,7 @@
       opacity: 1;
     }
 
-    /* ================= BARRA DE NAVEGAÇÃO INFERIOR (5 ABAS) ================= */
+    /* ================= BARRA DE NAVEGAÇÃO INFERIOR (4 ABAS) ================= */
     .bottom-bar-icons {
       position: absolute;
       left: 0;
@@ -590,13 +650,13 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 0 2.5%;
+      padding: 0 3%;
       z-index: 15;
       pointer-events: none;
     }
 
     .nav-icon-slot {
-      height: 40%;
+      height: 42%;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -622,7 +682,7 @@
       position: absolute;
       bottom: 0;
       height: 11.5%;
-      width: 20%;
+      width: 25%;
       background: transparent;
       border: none;
       cursor: pointer;
@@ -630,10 +690,9 @@
     }
 
     #btnHome { left: 0%; }
-    #btnSintonizar { left: 20%; }
-    #btnBiblioteca { left: 40%; }
-    #btnChat { left: 60%; }
-    #btnPerfil { left: 80%; }
+    #btnSalaOuvinte { left: 25%; }
+    #btnBiblioteca { left: 50%; }
+    #btnPerfil { left: 75%; }
   </style>
 </head>
 <body>
@@ -665,29 +724,33 @@
       <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
       <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
-      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Ligar ou pausar rádio"></button>
+      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Iniciar ou pausar transmissão"></button>
     </section>
 
-    <!-- ==================== ABA 2: SINTONIZAR ==================== -->
-    <section class="tab-view" id="tab-sintonizar">
+    <!-- ==================== ABA 2: SALA DO OUVINTE (PLAYER AUTOMÁTICO + CHAT LIVE) ==================== -->
+    <section class="tab-view" id="tab-sala-ouvinte">
       <div class="subpage-wrap">
         <div class="card mini-header">
           <div class="mini-header-left">
-            <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08a6.993 6.993 0 0 0 5.91-5.78c.1-.6-.39-1.14-1-1.14z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08a6.993 6.993 0 0 0 5.91-5.78c.1-.6-.39-1.14-1-1.14z"/></svg>
             <div>
-              <div class="mini-header-title">RÁDIO RANZINZA</div>
-              <div class="mini-header-sub">Emissão Contínua 432Hz Studio</div>
+              <div class="mini-header-title">SALA DO OUVINTE</div>
+              <div class="mini-header-sub">Emissão automática 432Hz + Chat ao vivo</div>
             </div>
           </div>
+          <span class="live-pill">● LIVE</span>
         </div>
 
         <div class="card tuner-card">
-          <span class="freq-badge">● SINAL OFICIAL • 432 Hz</span>
-          <div class="cyan-label" id="tunerStateLabel">PRONTO PARA TRANSMISSÃO</div>
+          <span class="freq-badge">● TRANSMISSÃO AUTOMÁTICA • 432 Hz</span>
+          <div class="cyan-label" id="tunerStateLabel">PRONTO PARA INICIAR</div>
           <div class="now-track-name" id="tunerTrackTitle">CARREGANDO GRADE...</div>
 
           <div class="player-controls">
-            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Ligar ou Pausar rádio">▶</button>
+            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Iniciar ou Pausar transmissão">
+              <span id="playBtnIcon">▶</span>
+              <span id="playBtnText">INICIAR</span>
+            </button>
           </div>
 
           <div class="volume-row">
@@ -697,112 +760,102 @@
           </div>
         </div>
 
-        <div class="section-title">Canal Oficial</div>
-        <div class="channel-item">
-          <div>
-            <div style="font-weight:bold; font-size:13px;">Emissão Oficial em Sequência</div>
-            <div style="font-size:11px; color:#90a4ae;">Programação contínua definida pelo estúdio</div>
+        <div class="room-chat-box">
+          <div class="live-pinned">
+            <span id="pinnedNotice">🎙️ Sala aberta • Comente e reaja ao vivo com a rádio!</span>
+            <button class="host-mini-btn" id="hostModeBtn" type="button">HOST</button>
           </div>
-          <span class="live-dot"></span>
+
+          <div class="live-feed" id="liveFeed"></div>
+
+          <div class="live-reactions-bar">
+            <button class="react-chip" type="button" data-reaction="💙 432Hz no ar">💙 432Hz</button>
+            <button class="react-chip" type="button" data-reaction="🔥 Som muito forte">🔥 Som Top</button>
+            <button class="react-chip" type="button" data-reaction="🎙️ Mandando um alô">🎙️ Alô</button>
+            <button class="react-chip" type="button" data-reaction="⚡ Conexão total">⚡ Conexão</button>
+          </div>
+
+          <div class="live-inputs-grid">
+            <input class="live-input" id="liveNickInput" type="text" maxlength="20" placeholder="Seu apelido..." />
+            <input class="live-input" id="liveMsgInput" type="text" maxlength="180" placeholder="Enviar mensagem na sala..." />
+            <button class="live-send-btn" id="liveSendBtn" type="button">Enviar</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABA 3: PROGRAMAÇÃO ==================== -->
+    <!-- ==================== ABA 3: BIBLIOTECA (INFORMATIVA) ==================== -->
     <section class="tab-view" id="tab-biblioteca">
       <div class="subpage-wrap">
         <div class="card mini-header">
           <div class="mini-header-left">
             <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <div>
-              <div class="mini-header-title">PROGRAMAÇÃO OFICIAL</div>
-              <div class="mini-header-sub">Sequência da Rádio Ranzinza</div>
+              <div class="mini-header-title">BIBLIOTECA</div>
+              <div class="mini-header-sub">Ordem de execução, faixa e artista (informativo)</div>
             </div>
           </div>
         </div>
 
-        <div class="section-title">Grade em Sequência</div>
+        <div class="section-title">Ordem de Execução Oficial</div>
         <div class="playlist-scroll" id="playlistContainer"></div>
       </div>
     </section>
 
-    <!-- ==================== ABA 4: CHAT LIVE INTERATIVO ==================== -->
-    <section class="tab-view" id="tab-chat">
-      <div class="subpage-wrap">
-        <div class="card mini-header">
-          <div class="mini-header-left">
-            <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-            <div>
-              <div class="mini-header-title">CHAT AO VIVO</div>
-              <div class="mini-header-sub">Mural interativo da transmissão</div>
-            </div>
-          </div>
-          <span class="live-pill">● LIVE</span>
-        </div>
-
-        <div class="live-pinned">
-          <span id="pinnedNotice">🎙️ Estúdio 432Hz conectado • Mande seu recado ou reação!</span>
-          <button class="host-mini-btn" id="hostModeBtn" type="button">HOST</button>
-        </div>
-
-        <div class="live-feed" id="liveFeed"></div>
-
-        <div class="live-reactions-bar">
-          <button class="react-chip" type="button" data-reaction="💙 432Hz no ar">💙 432Hz</button>
-          <button class="react-chip" type="button" data-reaction="🔥 Som muito forte">🔥 Som Top</button>
-          <button class="react-chip" type="button" data-reaction="🎙️ Mandando um alô">🎙️ Alô</button>
-          <button class="react-chip" type="button" data-reaction="⚡ Conexão total">⚡ Conexão</button>
-        </div>
-
-        <div class="live-nick-row">
-          <input class="live-input" id="liveNickInput" type="text" maxlength="22" placeholder="Seu nome ou apelido..." />
-        </div>
-
-        <div class="live-send-row">
-          <input class="live-input" id="liveMsgInput" type="text" maxlength="180" placeholder="Comentar na live da rádio..." />
-          <button class="live-send-btn" id="liveSendBtn" type="button">Enviar</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ABA 5: PERFIL ==================== -->
+    <!-- ==================== ABA 4: PERFIL ==================== -->
     <section class="tab-view" id="tab-perfil">
       <div class="subpage-wrap">
         <div class="card mini-header">
           <div class="mini-header-left">
             <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
             <div>
-              <div class="mini-header-title">PERFIL & ESTÚDIO</div>
-              <div class="mini-header-sub">Rádio Ranzinza • 432Hz</div>
+              <div class="mini-header-title">PERFIL & CONTATO</div>
+              <div class="mini-header-sub">Rádio Ranzinza • 432Hz Studio</div>
             </div>
           </div>
         </div>
 
-        <div class="card profile-hero">
-          <img class="profile-avatar auto-asset" data-name="imagem_robo" alt="Avatar Ranzinza" />
-          <div>
-            <div style="font-weight:bold; font-size:15px;">RANZINZA</div>
-            <div style="font-size:11.5px; color:#00e5ff; margin-top:2px;">432Hz Studio • Produção Autoral</div>
-            <div style="font-size:11px; color:#90a4ae; margin-top:4px;">Emissão contínua de alta fidelidade</div>
+        <div class="profile-scroll">
+          <div class="card profile-hero">
+            <img class="profile-avatar auto-asset" data-name="imagem_robo" alt="Avatar Ranzinza" />
+            <div>
+              <div style="font-weight:bold; font-size:15px;">Leandro Caires Lopes</div>
+              <div style="font-size:11.5px; color:#00e5ff; margin-top:2px;">RANZINZA • PIconceito</div>
+              <div style="font-size:11px; color:#90a4ae; margin-top:3px;">Dourados — Mato Grosso do Sul</div>
+            </div>
           </div>
-        </div>
 
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="stat-num">432 Hz</div>
-            <div class="stat-desc">Afinação Studio</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num">432 Hz</div>
+              <div class="stat-desc">Afinação Studio</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num" id="totalTracksCount">0 Faixas</div>
+              <div class="stat-desc">Na Grade</div>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-num" id="totalTracksCount">0 Faixas</div>
-            <div class="stat-desc">Na Grade</div>
-          </div>
-        </div>
 
-        <div class="card">
-          <div class="cyan-label" style="margin-bottom:8px;">Transmissão</div>
-          <div class="setting-row">
-            <span>Sequência contínua do estúdio</span>
-            <span class="status-pill">ATIVO</span>
+          <div class="card">
+            <div class="cyan-label">Informações de Contato</div>
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-key">Responsável / Artista</span>
+                <span class="info-val">Leandro Caires Lopes (RANZINZA)</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">E-mail de Contato</span>
+                <span class="info-val">leandrocaires2026@gmail.com</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Telefone / WhatsApp</span>
+                <span class="info-val">67 996576211</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Localização</span>
+                <span class="info-val">Dourados — MS, Brasil</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -811,13 +864,13 @@
     <!-- Toast de feedback -->
     <div class="toast-status" id="playerStatus"></div>
 
-    <!-- Barra inferior fixa em todas as abas (5 abas) -->
+    <!-- Barra inferior fixa em todas as abas (4 abas) -->
     <div class="panel-bottom-box"></div>
     <div class="bottom-bar-icons">
       <div class="nav-icon-slot active-tab" data-tab-icon="home">
         <img class="auto-asset" data-name="icone_home" alt="Início" />
       </div>
-      <div class="nav-icon-slot" data-tab-icon="sintonizar">
+      <div class="nav-icon-slot" data-tab-icon="sala">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
           <circle cx="12" cy="12" r="3.2" fill="#ffffff" stroke="none"/>
           <path d="M7.8 8.2a6 6 0 0 0 0 7.6"/>
@@ -827,12 +880,7 @@
         </svg>
       </div>
       <div class="nav-icon-slot" data-tab-icon="biblioteca">
-        <img class="auto-asset" data-name="icone_biblioteca" alt="Programação" />
-      </div>
-      <div class="nav-icon-slot" data-tab-icon="chat">
-        <svg viewBox="0 0 24 24" fill="#ffffff">
-          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
-        </svg>
+        <img class="auto-asset" data-name="icone_biblioteca" alt="Biblioteca" />
       </div>
       <div class="nav-icon-slot" data-tab-icon="perfil">
         <svg viewBox="0 0 24 24" fill="#ffffff">
@@ -841,11 +889,10 @@
       </div>
     </div>
 
-    <!-- Áreas clicáveis das 5 abas -->
+    <!-- Áreas clicáveis das 4 abas -->
     <button class="nav-hitbox" id="btnHome" type="button" aria-label="Início"></button>
-    <button class="nav-hitbox" id="btnSintonizar" type="button" aria-label="Sintonizar"></button>
-    <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Programação"></button>
-    <button class="nav-hitbox" id="btnChat" type="button" aria-label="Chat Live"></button>
+    <button class="nav-hitbox" id="btnSalaOuvinte" type="button" aria-label="Sala do Ouvinte"></button>
+    <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
     <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
 
     <audio id="radioAudio" preload="none"></audio>
@@ -870,12 +917,11 @@
       });
     });
 
-    /* 2. Alternância entre as 5 abas */
+    /* 2. Alternância entre as 4 abas */
     const tabs = {
       home: document.getElementById("tab-home"),
-      sintonizar: document.getElementById("tab-sintonizar"),
+      sala: document.getElementById("tab-sala-ouvinte"),
       biblioteca: document.getElementById("tab-biblioteca"),
-      chat: document.getElementById("tab-chat"),
       perfil: document.getElementById("tab-perfil")
     };
 
@@ -889,25 +935,24 @@
     }
 
     document.getElementById("btnHome").addEventListener("click", () => switchTab("home"));
-    document.getElementById("btnSintonizar").addEventListener("click", () => switchTab("sintonizar"));
-    document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
-    document.getElementById("btnChat").addEventListener("click", () => {
-      switchTab("chat");
+    document.getElementById("btnSalaOuvinte").addEventListener("click", () => {
+      switchTab("sala");
       scrollLiveFeedBottom();
     });
+    document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* 3. Grade oficial em sequência (sem escolha manual ou pular faixa) */
+    /* 3. Emissão automática em sequência (sem pular faixa, sem escolha manual, sem download) */
     const PLAYLIST_JSON_URL = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main/playlist.json";
     let AUDIO_BASE = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main";
 
     const fallbackTracks = [
-      { title: "Gentele Strom (1)", file: "Gentele Strom (1).mp3", block: "New Age" },
-      { title: "Streamside Comfort", file: "Streamside Comfort.mp3", block: "New Age" },
-      { title: "Event Horizon", file: "EVENT HORIZON.mp3", block: "Eletronica" },
-      { title: "Aquele Sonho (Pop)", file: "AQUELE SONHO (POP).mp3", block: "Sertanejo" },
-      { title: "Nostalgia", file: "NOSTALGIA.mp3", block: "Pop" },
-      { title: "A Chave", file: "A CHAVE.mp3", block: "Rock" }
+      { title: "Gentele Strom (1)", artist: "RANZINZA", file: "Gentele Strom (1).mp3", block: "New Age" },
+      { title: "Streamside Comfort", artist: "RANZINZA", file: "Streamside Comfort.mp3", block: "New Age" },
+      { title: "Event Horizon", artist: "RANZINZA", file: "EVENT HORIZON.mp3", block: "Eletronica" },
+      { title: "Aquele Sonho (Pop)", artist: "RANZINZA", file: "AQUELE SONHO (POP).mp3", block: "Sertanejo" },
+      { title: "Nostalgia", artist: "RANZINZA", file: "NOSTALGIA.mp3", block: "Pop" },
+      { title: "A Chave", artist: "RANZINZA", file: "A CHAVE.mp3", block: "Rock" }
     ];
 
     let tracks = [...fallbackTracks];
@@ -918,6 +963,8 @@
     const tunerTrackTitle = document.getElementById("tunerTrackTitle");
     const tunerStateLabel = document.getElementById("tunerStateLabel");
     const mainPlayBtn = document.getElementById("mainPlayBtn");
+    const playBtnIcon = document.getElementById("playBtnIcon");
+    const playBtnText = document.getElementById("playBtnText");
     const playlistContainer = document.getElementById("playlistContainer");
     const totalTracksCountEl = document.getElementById("totalTracksCount");
     let toastTimer;
@@ -935,30 +982,43 @@
       }
     }
 
-    function renderPlaylist() {
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Aba Biblioteca puramente informativa: ordem, música e artista */
+    function renderBibliotecaInformativa() {
       playlistContainer.innerHTML = "";
       tracks.forEach((track, idx) => {
+        const isCurrent = idx === currentIndex && !audio.paused && !!audio.src;
+        const artistaNome = track.artist || "RANZINZA";
         const row = document.createElement("div");
-        row.className = "track-item" + (idx === currentIndex ? " playing" : "");
+        row.className = "track-item" + (isCurrent ? " playing" : "");
         row.innerHTML = `
+          <span class="track-order">#${idx + 1}</span>
           <div class="track-info">
-            <span class="track-title">${idx + 1}. ${track.title}</span>
-            <span class="track-sub">${track.block || "Rádio Ranzinza"} • Sequência Oficial</span>
+            <span class="track-title">${escapeHtml(track.title)}</span>
+            <span class="track-sub">Artista: ${escapeHtml(artistaNome)}${track.block ? ` • ${escapeHtml(track.block)}` : ""}</span>
           </div>
-          <span class="track-badge">${idx === currentIndex && !audio.paused ? "NO AR" : "NA GRADE"}</span>
+          <span class="track-badge">${isCurrent ? "NO AR" : `ORDEM ${idx + 1}`}</span>
         `;
         playlistContainer.appendChild(row);
       });
     }
 
     function updatePlayerUI() {
-      const current = tracks[currentIndex] || { title: "RÁDIO RANZINZA" };
+      const current = tracks[currentIndex] || { title: "RÁDIO RANZINZA", artist: "RANZINZA" };
       tunerTrackTitle.textContent = current.title;
       const isPlaying = !audio.paused && !!audio.src;
-      mainPlayBtn.textContent = isPlaying ? "⏸" : "▶";
-      tunerStateLabel.textContent = isPlaying ? "EMISSÃO OFICIAL NO AR" : "TRANSMISSÃO PAUSADA";
+      playBtnIcon.textContent = isPlaying ? "⏸" : "▶";
+      playBtnText.textContent = isPlaying ? "PAUSAR" : "INICIAR";
+      tunerStateLabel.textContent = isPlaying ? "EMISSÃO AUTOMÁTICA NO AR" : "TRANSMISSÃO PAUSADA";
       atualizarContadorFaixas();
-      renderPlaylist();
+      renderBibliotecaInformativa();
     }
 
     async function tocarSequenciaAtual() {
@@ -987,7 +1047,7 @@
           await audio.play();
           showToast(`No ar: ${tracks[currentIndex].title}`);
         } catch {
-          showToast("Erro ao retomar transmissão");
+          showToast("Erro ao iniciar transmissão");
         }
       } else {
         audio.pause();
@@ -1003,7 +1063,10 @@
         const data = await res.json();
         if (data.audioBase) AUDIO_BASE = data.audioBase;
         if (Array.isArray(data.tracks) && data.tracks.length > 0) {
-          tracks = data.tracks;
+          tracks = data.tracks.map((t) => ({
+            ...t,
+            artist: t.artist || "RANZINZA"
+          }));
           currentIndex = 0;
         }
       } catch {
@@ -1023,7 +1086,7 @@
       tocarSequenciaAtual();
     });
 
-    /* Controle de volume do ouvinte */
+    /* Controle de volume */
     const volumeSlider = document.getElementById("volumeSlider");
     const volPercent = document.getElementById("volPercent");
     volumeSlider.addEventListener("input", (e) => {
@@ -1031,7 +1094,7 @@
       volPercent.textContent = `${Math.round(audio.volume * 100)}%`;
     });
 
-    /* 4. Chat Interativo Estilo Live (Firestore + Fallback Local) */
+    /* 4. Chat Interativo da Sala do Ouvinte (Firestore + Fallback Local) */
     const firebaseConfig = {
       apiKey: "AIzaSyCqnt1IvGA-UN-EUzoMQharvNxwjQCWcBE",
       authDomain: "radio-ranzinza.firebaseapp.com",
@@ -1061,7 +1124,7 @@
     let localLiveMessages = [
       {
         autor: "📻 Rádio Ranzinza (Host)",
-        texto: "Bem-vindo à emissão contínua 432Hz! Deixe seu recado ou reação ao vivo.",
+        texto: "Bem-vindo à Sala do Ouvinte! A rádio toca em sequência contínua a 432Hz.",
         isHost: true
       }
     ];
@@ -1070,14 +1133,6 @@
       requestAnimationFrame(() => {
         liveFeed.scrollTop = liveFeed.scrollHeight;
       });
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function renderLiveMessages(list) {
@@ -1169,7 +1224,7 @@
         try {
           await dbLive.collection("chat_live").add(novaMsg);
         } catch {
-          showToast("Recado exibido na sala");
+          showToast("Mensagem exibida na sala");
         }
       }
     }
