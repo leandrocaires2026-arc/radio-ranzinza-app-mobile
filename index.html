@@ -880,7 +880,7 @@
     <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
     <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
 
-    <audio id="radioAudio" preload="none" playsinline></audio>
+    <audio id="radioAudio" preload="auto" playsinline></audio>
   </div>
 
   <script>
@@ -925,7 +925,7 @@
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* Integração direta com o código index.html da rádio online (sem usar playlist.json) */
+    /* Repositório das músicas: https://github.com/leandrocaires2026-arc/radio-ranzinza */
     const RADIO_BASE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza/";
     const RADIO_INDEX_URL = `${RADIO_BASE_URL}index.html`;
 
@@ -987,6 +987,7 @@
     let gradeDaRadio = [];
     let indiceAtualGrade = 0;
     let faixaAtualNome = "RÁDIO RANZINZA — 432Hz STUDIO";
+    let jingleTimeoutId = null;
 
     const audio = document.getElementById("radioAudio");
     const statusEl = document.getElementById("playerStatus");
@@ -1095,7 +1096,7 @@
         if (contador % 3 === 0) {
           fila.push({
             type: "jingle",
-            title: "Rádio Ranzinza — 432Hz Studio",
+            title: "🎙️ [JINGLE] Rádio Ranzinza — 432Hz",
             url: "",
             duration: 12
           });
@@ -1134,24 +1135,36 @@
     }
 
     function updateRadioUI() {
+      tunerTrackTitle.textContent = faixaAtualNome;
       if (!isRadioPlaying) {
         tunerStateLabel.textContent = "● AGUARDANDO SINTONIA • 432 Hz";
-        tunerTrackTitle.textContent = faixaAtualNome;
         playBtnIcon.textContent = "▶";
         playBtnText.textContent = "PLAY";
       } else {
         tunerStateLabel.textContent = "● NO AR NA RÁDIO ONLINE • 432 Hz";
-        tunerTrackTitle.textContent = faixaAtualNome;
         playBtnIcon.textContent = "■";
         playBtnText.textContent = "PARAR";
       }
       atualizarMediaSessionAndroid();
     }
 
+    function limparListenersAudio() {
+      audio.oncanplay = null;
+      audio.onloadeddata = null;
+      audio.onerror = null;
+      audio.onended = null;
+      if (jingleTimeoutId) {
+        clearTimeout(jingleTimeoutId);
+        jingleTimeoutId = null;
+      }
+    }
+
     function tocarFaixaDaGrade(tentativasPuladas = 0) {
+      limparListenersAudio();
       if (!isRadioPlaying || !gradeDaRadio.length) return;
+
       if (tentativasPuladas >= gradeDaRadio.length) {
-        showToast("Sem áudio disponível na grade agora");
+        showToast("Sem áudio carregado no momento");
         return;
       }
 
@@ -1164,7 +1177,7 @@
       updateRadioUI();
 
       if (item.type === "jingle" || !item.url) {
-        setTimeout(() => {
+        jingleTimeoutId = setTimeout(() => {
           if (!isRadioPlaying) return;
           indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
           tocarFaixaDaGrade(tentativasPuladas + 1);
@@ -1173,24 +1186,37 @@
       }
 
       const srcUrl = item.url.startsWith("http") ? item.url : `${RADIO_BASE_URL}${item.url}`;
-      audio.src = srcUrl;
-      audio.play().catch(() => {
+      let iniciado = false;
+
+      const tentarIniciar = () => {
+        if (iniciado || !isRadioPlaying) return;
+        iniciado = true;
+        const prom = audio.play();
+        if (prom && typeof prom.catch === "function") {
+          prom.catch(() => {
+            if (!isRadioPlaying) return;
+            indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
+            tocarFaixaDaGrade(tentativasPuladas + 1);
+          });
+        }
+      };
+
+      audio.oncanplay = tentarIniciar;
+      audio.onloadeddata = tentarIniciar;
+      audio.onerror = () => {
+        if (!isRadioPlaying) return;
         indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
         tocarFaixaDaGrade(tentativasPuladas + 1);
-      });
+      };
+      audio.onended = () => {
+        if (!isRadioPlaying) return;
+        indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
+        tocarFaixaDaGrade(0);
+      };
+
+      audio.src = srcUrl;
+      audio.load();
     }
-
-    audio.addEventListener("ended", () => {
-      if (!isRadioPlaying || !gradeDaRadio.length) return;
-      indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-      tocarFaixaDaGrade(0);
-    });
-
-    audio.addEventListener("error", () => {
-      if (!isRadioPlaying || !gradeDaRadio.length) return;
-      indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-      tocarFaixaDaGrade(1);
-    });
 
     async function playRadioOnline() {
       try {
@@ -1200,18 +1226,19 @@
       } catch {
         isRadioPlaying = false;
         updateRadioUI();
-        showToast("Não foi possível ler o index da rádio");
+        showToast("Ative o GitHub Pages em radio-ranzinza");
         return;
       }
 
       isRadioPlaying = true;
       await solicitarWakeLock();
       tocarFaixaDaGrade(0);
-      showToast(`Tocando: ${faixaAtualNome}`);
+      showToast(`Faixa: ${faixaAtualNome}`);
     }
 
     function stopRadioOnline() {
       isRadioPlaying = false;
+      limparListenersAudio();
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
