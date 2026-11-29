@@ -1033,6 +1033,8 @@
     const playBtnText = document.getElementById("playBtnText");
     const playlistContainer = document.getElementById("playlistContainer");
     const totalTracksCountEl = document.getElementById("totalTracksCount");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const volPercent = document.getElementById("volPercent");
     let toastTimer;
 
     function showToast(msg) {
@@ -1156,7 +1158,7 @@
     }
 
     async function carregarGradeDoIndexRadio() {
-      const resp = await fetch(RADIO_INDEX_URL, { cache: "no-store" });
+      const resp = await fetch(RADIO_INDEX_URL, { cache: "no-store", mode: "cors" });
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }
@@ -1199,7 +1201,7 @@
       if (!isRadioPlaying || !gradeDaRadio.length) return;
 
       if (tentativasPuladas >= gradeDaRadio.length) {
-        showToast("Sem áudio carregado no momento");
+        showToast("Áudio bloqueado ou indisponível no emulador");
         return;
       }
 
@@ -1220,18 +1222,24 @@
         return;
       }
 
-      const srcUrl = item.url.startsWith("http") ? item.url : `${RADIO_BASE_URL}${item.url}`;
+      const srcUrl = item.url.startsWith("http")
+        ? item.url
+        : `${RADIO_BASE_URL}${encodeURI(item.url.replace(/^\/+/, ""))}`;
       let iniciado = false;
+
+      audio.muted = false;
+      audio.volume = Math.max(0.1, Number(volumeSlider.value) || 1);
 
       const tentarIniciar = () => {
         if (iniciado || !isRadioPlaying) return;
         iniciado = true;
+        audio.muted = false;
         const prom = audio.play();
         if (prom && typeof prom.catch === "function") {
-          prom.catch(() => {
+          prom.catch((err) => {
             if (!isRadioPlaying) return;
-            indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-            tocarFaixaDaGrade(tentativasPuladas + 1);
+            const nomeErro = err && err.name ? err.name : "erro";
+            showToast(`Play bloqueado (${nomeErro}) • Toque novamente`);
           });
         }
       };
@@ -1251,9 +1259,13 @@
 
       audio.src = srcUrl;
       audio.load();
+      tentarIniciar();
     }
 
     async function playRadioOnline() {
+      audio.muted = false;
+      audio.volume = Math.max(0.1, Number(volumeSlider.value) || 1);
+
       try {
         if (!gradeDaRadio.length) {
           await carregarGradeDoIndexRadio();
@@ -1261,7 +1273,7 @@
       } catch {
         isRadioPlaying = false;
         updateRadioUI();
-        showToast("Ative o GitHub Pages em radio-ranzinza");
+        showToast("Falha ao ler radio-ranzinza (verifique internet/Pages)");
         return;
       }
 
@@ -1296,9 +1308,8 @@
     document.getElementById("toggleAudioBtn").addEventListener("click", toggleRadioTransmission);
     mainPlayBtn.addEventListener("click", toggleRadioTransmission);
 
-    const volumeSlider = document.getElementById("volumeSlider");
-    const volPercent = document.getElementById("volPercent");
     volumeSlider.addEventListener("input", (e) => {
+      audio.muted = false;
       audio.volume = Number(e.target.value);
       volPercent.textContent = `${Math.round(audio.volume * 100)}%`;
     });
