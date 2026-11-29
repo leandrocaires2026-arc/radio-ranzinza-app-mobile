@@ -1,1 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rádio Ranzinza — Aba 1</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      background: #07090c;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-screen {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      min-height: 780px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0b0f14;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .card {
+      background: rgba(14, 21, 29, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.14);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .header-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .header-box img {
+      max-width: 260px;
+      height: auto;
+    }
+
+    .sub-studio {
+      font-size: 13px;
+      color: #b8c4d0;
+      letter-spacing: 0.4px;
+    }
+
+    .now-playing-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .now-playing-box img.label-img,
+    .now-playing-box img.status-img {
+      max-width: 240px;
+      height: auto;
+    }
+
+    .wave-btn {
+      margin-top: 6px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .wave-btn img {
+      width: 100%;
+      max-height: 68px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .status-text {
+      font-size: 12px;
+      color: #00e5ff;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .playlist-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .playlist-title-img {
+      max-width: 120px;
+      height: auto;
+    }
+
+    .playlist-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 220px;
+      background: #1a120d;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .badge-mic {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-mic img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .playlist-caption {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 240px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .bottom-nav {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: rgba(12, 17, 24, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 10px 6px;
+      margin-top: 16px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .nav-item img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-screen">
+    <img class="bg-layer" src="./assets/fundo.svg" alt="Fundo Rádio Ranzinza" />
+
+    <main class="content">
+      <section class="card header-box">
+        <img src="./assets/radio_ranzinza.svg" alt="Rádio Ranzinza" />
+        <div class="sub-studio">432Hz Studio</div>
+      </section>
+
+      <section class="card now-playing-box">
+        <img class="label-img" src="./assets/now_playing.svg" alt="Now Playing" />
+        <img class="status-img" src="./assets/emissao_em_sequencia.svg" alt="Emissão oficial em sequência" />
+        <button class="wave-btn" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio">
+          <img src="./assets/onda_sonora.svg" alt="Onda sonora" />
+        </button>
+        <div class="status-text" id="playerStatus">Toque na onda para reproduzir</div>
+        <audio id="radioAudio" preload="none"></audio>
+      </section>
+
+      <section class="playlist-section">
+        <img class="playlist-title-img" src="./assets/playlist.svg" alt="Playlist" />
+        <div class="playlist-card">
+          <div class="badge-mic">
+            <img src="./assets/fundo_mic_dois.svg" alt="" />
+            <img src="./assets/mic_dois.svg" alt="Microfone" />
+          </div>
+          <div class="playlist-caption">Masterização de alta fidelidade</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item" type="button" title="Início">
+        <img src="./assets/icone_home.svg" alt="Início" />
+      </button>
+      <button class="nav-item" type="button" title="Sintonizar">
+        <img src="./assets/icone_sintonizar.svg" alt="Sintonizar" />
+      </button>
+      <button class="nav-item" type="button" title="Biblioteca">
+        <img src="./assets/icone_biblioteca.svg" alt="Biblioteca" />
+      </button>
+      <button class="nav-item" type="button" title="Perfil">
+        <img src="./assets/icone_perfil.svg" alt="Perfil" />
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const STREAM_URL = ""; // Coloque aqui o link do áudio/stream da sua rádio já estabelecida
+    const audio = document.getElementById("radioAudio");
+    const btn = document.getElementById("toggleAudioBtn");
+    const statusEl = document.getElementById("playerStatus");
+
+    btn.addEventListener("click", async () => {
+      if (!STREAM_URL) {
+        statusEl.textContent = "Layout pronto — adicione a URL do stream no código";
+        return;
+      }
+
+      if (audio.src !== STREAM_URL) {
+        audio.src = STREAM_URL;
+      }
+
+      if (audio.paused) {
+        try {
+          await audio.play();
+          statusEl.textContent = "Reproduzindo emissão oficial...";
+        } catch (err) {
+          statusEl.textContent = "Não foi possível iniciar o áudio agora";
+        }
+      } else {
+        audio.pause();
+        statusEl.textContent = "Emissão pausada";
+      }
+    });
+  </script>
+</body>
+</html>
