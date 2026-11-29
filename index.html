@@ -166,4 +166,78 @@
 
     <!-- 6. Seção Playlist (Título, Badge do Microfone Azul e Legenda) -->
     <img class="layer auto-asset" data-name="playlist" alt="Playlist" style="z-index: 10;" />
-    <img class
+    <img class="layer auto-asset" data-name="fundo_mic_dois" alt="Fundo do microfone" style="z-index: 11;" />
+    <img class="layer auto-asset" data-name="mic_dois" alt="Ícone microfone azul" style="z-index: 12;" />
+    <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="Masterização de alta fidelidade" style="z-index: 13;" />
+
+    <!-- 7. Ícones da barra inferior -->
+    <img class="layer auto-asset" data-name="icone_sintonizar" alt="Ícone Sintonizar" style="z-index: 14;" />
+    <img class="layer auto-asset" data-name="icone_perfil" alt="Ícone Perfil" style="z-index: 14;" />
+    <img class="nav-icon-crop auto-asset" id="iconHomeCrop" data-name="icone_home" alt="Ícone Home" />
+    <img class="nav-icon-crop auto-asset" id="iconBibliotecaCrop" data-name="icone_biblioteca" alt="Ícone Biblioteca" />
+
+    <!-- Controle de reprodução sobre a onda sonora -->
+    <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio"></button>
+    <div class="toast-status" id="playerStatus"></div>
+
+    <!-- Áreas clicáveis da navegação inferior -->
+    <button class="nav-hitbox" id="btnHome" type="button" aria-label="Início"></button>
+    <button class="nav-hitbox" id="btnSintonizar" type="button" aria-label="Sintonizar"></button>
+    <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
+    <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
+
+    <audio id="radioAudio" preload="none"></audio>
+  </div>
+
+  <script>
+    const BASE_URL = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza-app-mobile/main/assets";
+    const exts = ["svg", "png", "jpg", "jpeg", "webp"];
+
+    document.querySelectorAll("img.auto-asset").forEach((img) => {
+      const baseName = img.dataset.name;
+      let idx = 0;
+      img.src = `${BASE_URL}/${baseName}.${exts[idx]}`;
+      img.addEventListener("error", () => {
+        idx += 1;
+        if (idx < exts.length) {
+          img.src = `${BASE_URL}/${baseName}.${exts[idx]}`;
+        } else {
+          img.style.display = "none";
+        }
+      });
+    });
+
+    const STREAM_URL = "";
+    const audio = document.getElementById("radioAudio");
+    const btn = document.getElementById("toggleAudioBtn");
+    const statusEl = document.getElementById("playerStatus");
+    let toastTimer;
+
+    function showToast(msg) {
+      statusEl.textContent = msg;
+      statusEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => statusEl.classList.remove("show"), 2500);
+    }
+
+    btn.addEventListener("click", async () => {
+      if (!STREAM_URL) {
+        showToast("Adicione o link do stream no código");
+        return;
+      }
+      if (audio.src !== STREAM_URL) audio.src = STREAM_URL;
+      if (audio.paused) {
+        try {
+          await audio.play();
+          showToast("Emissão oficial no ar");
+        } catch {
+          showToast("Erro ao iniciar áudio");
+        }
+      } else {
+        audio.pause();
+        showToast("Emissão pausada");
+      }
+    });
+  </script>
+</body>
+</html>
