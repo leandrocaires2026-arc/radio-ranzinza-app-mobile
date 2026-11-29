@@ -490,7 +490,7 @@
       border-radius: 9px;
       padding: 5px 7px;
       flex-shrink: 0;
-      min-width: 30px;
+      min-width: 32px;
       text-align: center;
     }
 
@@ -940,18 +940,62 @@
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* 3. Conexão com o site (GitHub Pages) + grade raiz sem bloqueio */
+    /* 3. Grade completa sem duplicatas/cópias (1), (2), etc. */
     const SITE_BASE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza";
     const PLAYLIST_JSON_URL = `${SITE_BASE_URL}/playlist.json`;
     let AUDIO_BASE = SITE_BASE_URL;
 
     const fallbackTracks = [
-      { title: "Gentele Strom (1)", artist: "RANZINZA", file: "Gentele Strom (1).mp3", block: "New Age" },
-      { title: "Streamside Comfort", artist: "RANZINZA", file: "Streamside Comfort.mp3", block: "New Age" },
-      { title: "Event Horizon", artist: "RANZINZA", file: "EVENT HORIZON.mp3", block: "Eletronica" },
-      { title: "Aquele Sonho (Pop)", artist: "RANZINZA", file: "AQUELE SONHO (POP).mp3", block: "Sertanejo" },
-      { title: "Nostalgia", artist: "RANZINZA", file: "NOSTALGIA.mp3", block: "Pop" },
-      { title: "A Chave", artist: "RANZINZA", file: "A CHAVE.mp3", block: "Rock" }
+      { title: "A Chave", artist: "RANZINZA", file: "A CHAVE.mp3", block: "432Hz Studio" },
+      { title: "Agua Rasa", artist: "RANZINZA", file: "AGUA RASA.mp3", block: "432Hz Studio" },
+      { title: "Ainda Amo Te Conhecer", artist: "RANZINZA", file: "AINDA AMO TE CONHECER.mp3", block: "432Hz Studio" },
+      { title: "All That Is Mine", artist: "RANZINZA", file: "ALL THAT IS MINE.mp3", block: "432Hz Studio" },
+      { title: "Always Been With You", artist: "RANZINZA", file: "ALWAYS BEEN WITH YOU.mp3", block: "432Hz Studio" },
+      { title: "Aquele Sonho (Pop)", artist: "RANZINZA", file: "AQUELE SONHO (POP).mp3", block: "432Hz Studio" },
+      { title: "Became Just One", artist: "RANZINZA", file: "BECAME JUST ONE.mp3", block: "432Hz Studio" },
+      { title: "Bride To The Feeling", artist: "RANZINZA", file: "BRIDE TO THE FEELING.mp3", block: "432Hz Studio" },
+      { title: "Burning Fire", artist: "RANZINZA", file: "BURNING FIRE .mp3", block: "432Hz Studio" },
+      { title: "Diviny Made Flesh", artist: "RANZINZA", file: "DIVINY MADE FLESH.mp3", block: "432Hz Studio" },
+      { title: "Down In This Obsession", artist: "RANZINZA", file: "DOWN IN THIS OBSESSION.mp3", block: "432Hz Studio" },
+      { title: "Entre a Coragem e o Medo", artist: "RANZINZA", file: "ENTRE A CORAGEM E O MEDO.mp3", block: "432Hz Studio" },
+      { title: "Entre o Te Amo e o Te Adoro", artist: "RANZINZA", file: "ENTRE O TE AMO E O TE ADORO.mp3", block: "432Hz Studio" },
+      { title: "Eros", artist: "RANZINZA", file: "EROS.mp3", block: "432Hz Studio" },
+      { title: "Escolha", artist: "RANZINZA", file: "ESCOLHA.mp3", block: "432Hz Studio" },
+      { title: "Eu Não Quero Ter Razão", artist: "RANZINZA", file: "EU NÃO QUERO TER RAZÃO.mp3", block: "432Hz Studio" },
+      { title: "Event Horizon", artist: "RANZINZA", file: "EVENT HORIZON.mp3", block: "432Hz Studio" },
+      { title: "Everything I Give (Remix)", artist: "RANZINZA", file: "EVERYTHING I GIVE(REMIX).mp3", block: "432Hz Studio" },
+      { title: "Forever We Glow", artist: "RANZINZA", file: "FOREVER WE GLOW .mp3", block: "432Hz Studio" },
+      { title: "Gentele Strom", artist: "RANZINZA", file: "Gentele Strom (1).mp3", block: "432Hz Studio" },
+      { title: "Hacking Shot", artist: "RANZINZA", file: "HACKING SHOT.mp3", block: "432Hz Studio" },
+      { title: "In Life's Illusion", artist: "RANZINZA", file: "IN LIFE`S ILLUSION - RANZINZA.mp3", block: "432Hz Studio" },
+      { title: "Lado a Lado", artist: "RANZINZA", file: "LADO A LADO.mp3", block: "432Hz Studio" },
+      { title: "Masterpiece (Parte 2)", artist: "RANZINZA", file: "MASTERPIECE(PARTE2).mp3", block: "432Hz Studio" },
+      { title: "Me Cansei Do Seu Tanto Faz", artist: "RANZINZA", file: "ME CANSEI DO SEU TANTO FAZ.mp3", block: "432Hz Studio" },
+      { title: "Me Diz Por Que Você Sumiu Assim", artist: "RANZINZA", file: "ME DIZ POR QUE VOCÊ SUMIU ASSIM.mp3", block: "432Hz Studio" },
+      { title: "Meio Louco Por Você", artist: "RANZINZA", file: "MEIO LOUCO POR VOCÊ.mp3", block: "432Hz Studio" },
+      { title: "Navegantes", artist: "RANZINZA", file: "NAVEGANTES.mp3", block: "432Hz Studio" },
+      { title: "Nostalgia", artist: "RANZINZA", file: "NOSTALGIA.mp3", block: "432Hz Studio" },
+      { title: "Não Importa o Lugar", artist: "RANZINZA", file: "NÃO IMPORTA O LUGAR.mp3", block: "432Hz Studio" },
+      { title: "Não Me Procure Mais", artist: "RANZINZA", file: "NÃO ME PROCURE MAIS.mp3", block: "432Hz Studio" },
+      { title: "Persistence", artist: "RANZINZA", file: "PERSISTENCE.mp3", block: "432Hz Studio" },
+      { title: "Raizes e Consequencias", artist: "RANZINZA", file: "RAIZES E CONSEQUENCIAS.mp3", block: "432Hz Studio" },
+      { title: "Se Você Ligar....", artist: "RANZINZA", file: "SE VOCÊ LIGAR....mp3", block: "432Hz Studio" },
+      { title: "Sem Limites Pra Amar (Electric Guitar Remix)", artist: "RANZINZA", file: "SEM LIMITES PRA AMAR (Electric Guitar Remix).mp3", block: "432Hz Studio" },
+      { title: "Sem Querer Amei Você", artist: "RANZINZA", file: "SEM QUERER AMEI VOCÊ.mp3", block: "432Hz Studio" },
+      { title: "Soul's Essential Food", artist: "RANZINZA", file: "SOUL'S ESSENTIAL FOOD.mp3", block: "432Hz Studio" },
+      { title: "Spinning Through", artist: "RANZINZA", file: "SPINNING THROUGH .mp3", block: "432Hz Studio" },
+      { title: "Start The Joy (Uplifting)", artist: "RANZINZA", file: "START THE JOY (UPLIFTING).mp3", block: "432Hz Studio" },
+      { title: "Streamside Comfort", artist: "RANZINZA", file: "Streamside Comfort.mp3", block: "432Hz Studio" },
+      { title: "Streamside Glow", artist: "RANZINZA", file: "Streamside Glow (1).mp3", block: "432Hz Studio" },
+      { title: "Streamside Relief", artist: "RANZINZA", file: "Streamside Relief.mp3", block: "432Hz Studio" },
+      { title: "Streamside Rest", artist: "RANZINZA", file: "Streamside Rest.mp3", block: "432Hz Studio" },
+      { title: "The Price Is Paid", artist: "RANZINZA", file: "THE PRICE IS PAID .mp3", block: "432Hz Studio" },
+      { title: "Tomorrow I Try Again", artist: "RANZINZA", file: "TOMORROW I TRY AGAIN.mp3", block: "432Hz Studio" },
+      { title: "Um Bom Lugar Pra Se Morar", artist: "RANZINZA", file: "UM BOM LUGAR PRA SE MORAR.mp3", block: "432Hz Studio" },
+      { title: "Uma Aposta Ruim", artist: "RANZINZA", file: "UMA APOSTA RUIM.mp3", block: "432Hz Studio" },
+      { title: "Uma Mulher Fatal", artist: "RANZINZA", file: "UMA MULHER FATAL.mp3", block: "432Hz Studio" },
+      { title: "Volta Logo Pra Mim", artist: "RANZINZA", file: "VOLTA LOGO PRA MIM.mp3", block: "432Hz Studio" },
+      { title: "Who Is This Stranger", artist: "RANZINZA", file: "WHO IS THIS STRANGER.mp3", block: "432Hz Studio" }
     ];
 
     let tracks = [...fallbackTracks];
@@ -1081,7 +1125,7 @@
         await solicitarWakeLock();
         showToast(`No ar: ${track.title}`);
       } catch {
-        showToast(`Falha na faixa: ${track.title}`);
+        showToast("Erro ao iniciar transmissão");
       }
       updatePlayerUI();
     }
