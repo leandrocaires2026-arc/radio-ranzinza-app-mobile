@@ -78,6 +78,12 @@
       pointer-events: none;
     }
 
+    img.layer[data-name="painel_superior"],
+    img.layer[data-name="painel_medio"],
+    img.layer[data-name="painel_imagem"] {
+      object-fit: contain;
+    }
+
     .panel-box {
       position: absolute;
       left: 5.5%;
@@ -110,7 +116,7 @@
       min-height: 54px;
       background: #0b0f17;
       border-radius: 22px 22px 0 0;
-      z-index: 12;
+      z-index: 14;
       pointer-events: none;
     }
 
@@ -128,8 +134,8 @@
       pointer-events: none;
     }
 
-    /* Escritas e ícones posicionados da Aba 1 */
-    .hud-item {
+    /* Autoajuste proporcional das escritas e ícones da Aba 1 */
+    .hud-layer {
       position: absolute;
       object-fit: contain;
       pointer-events: none;
@@ -137,44 +143,44 @@
 
     .hud-mic-um {
       top: calc(6.2% + env(safe-area-inset-top, 0px));
-      left: 9%;
-      width: 14%;
-      height: 11%;
+      left: 8.5%;
+      width: 15%;
+      height: 11.5%;
       z-index: 7;
     }
 
     .hud-radio-ranzinza {
-      top: calc(6.5% + env(safe-area-inset-top, 0px));
-      left: 26%;
+      top: calc(6.6% + env(safe-area-inset-top, 0px));
+      left: 25.5%;
       width: 64%;
-      height: 5.5%;
+      height: 5.2%;
       object-position: left center;
       z-index: 7;
     }
 
     .hud-432hz {
-      top: calc(12.5% + env(safe-area-inset-top, 0px));
-      left: 26%;
+      top: calc(12.4% + env(safe-area-inset-top, 0px));
+      left: 25.5%;
       width: 58%;
-      height: 5.5%;
+      height: 5.2%;
       object-position: left center;
       z-index: 7;
     }
 
     .hud-now-playing {
-      top: 24.2%;
-      left: 9%;
-      width: 46%;
+      top: 24.4%;
+      left: 8.5%;
+      width: 48%;
       height: 4.5%;
       object-position: left center;
       z-index: 8;
     }
 
     .hud-emissao {
-      top: 29.2%;
-      left: 9%;
+      top: 29.4%;
+      left: 8.5%;
       width: 78%;
-      height: 7.2%;
+      height: 7%;
       object-position: left center;
       z-index: 8;
     }
@@ -195,7 +201,7 @@
       top: 48.6%;
       left: 6.5%;
       width: 34%;
-      height: 3.6%;
+      height: 3.5%;
       object-position: left center;
       z-index: 10;
     }
@@ -832,18 +838,18 @@
       <img class="img-robo auto-asset" data-name="imagem_robo" alt="" />
       <img class="layer auto-asset" data-name="painel_imagem" alt="" style="z-index: 6;" />
 
-      <img class="hud-item hud-mic-um auto-asset" data-name="mic_um" alt="" />
-      <img class="hud-item hud-radio-ranzinza auto-asset" data-name="radio_ranzinza" alt="" />
-      <img class="hud-item hud-432hz auto-asset" data-name="432hz_studio" alt="" />
+      <img class="hud-layer hud-mic-um auto-asset" data-name="mic_um" alt="" />
+      <img class="hud-layer hud-radio-ranzinza auto-asset" data-name="radio_ranzinza" alt="" />
+      <img class="hud-layer hud-432hz auto-asset" data-name="432hz_studio" alt="" />
 
-      <img class="hud-item hud-now-playing auto-asset" data-name="now_playing" alt="" />
-      <img class="hud-item hud-emissao auto-asset" data-name="emissao_em_sequencia" alt="" />
+      <img class="hud-layer hud-now-playing auto-asset" data-name="now_playing" alt="" />
+      <img class="hud-layer hud-emissao auto-asset" data-name="emissao_em_sequencia" alt="" />
       <img class="onda-sonora auto-asset" data-name="onda_sonora" alt="" />
 
-      <img class="hud-item hud-playlist auto-asset" data-name="playlist" alt="" />
-      <img class="hud-item hud-fundo-mic-dois auto-asset" data-name="fundo_mic_dois" alt="" />
-      <img class="hud-item hud-mic-dois auto-asset" data-name="mic_dois" alt="" />
-      <img class="hud-item hud-masterizacao auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" />
+      <img class="hud-layer hud-playlist auto-asset" data-name="playlist" alt="" />
+      <img class="hud-layer hud-fundo-mic-dois auto-asset" data-name="fundo_mic_dois" alt="" />
+      <img class="hud-layer hud-mic-dois auto-asset" data-name="mic_dois" alt="" />
+      <img class="hud-layer hud-masterizacao auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" />
 
       <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou pausar rádio online"></button>
     </section>
@@ -1167,9 +1173,7 @@
         navigator.mediaSession.setActionHandler("pause", () => {
           if (isRadioPlaying) stopRadioOnline();
         });
-      } catch {
-        /* Ignora se o WebView não suportar algum metadado */
-      }
+      } catch {}
     }
 
     async function solicitarWakeLock() {
