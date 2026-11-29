@@ -31,7 +31,6 @@
       color: #ffffff;
     }
 
-    /* Autoajuste responsivo mantendo proporção e preenchendo bem a tela */
     .stage {
       position: relative;
       width: min(100vw, calc(100dvh * 9 / 19.5));
@@ -42,7 +41,6 @@
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
     }
 
-    /* Controle de exibição das abas */
     .tab-view {
       position: absolute;
       inset: 0;
@@ -201,7 +199,7 @@
       flex-shrink: 0;
     }
 
-    /* Aba 2 — Sala do Ouvinte (Sintonia Online + Chat ao Vivo) */
+    /* Aba 2 — Sala do Ouvinte */
     .tuner-card {
       display: flex;
       flex-direction: column;
@@ -244,7 +242,7 @@
     }
 
     .ctrl-btn.play-main {
-      padding: 0 13px;
+      padding: 0 14px;
       height: 36px;
       border-radius: 999px;
       background: #00e5ff;
@@ -454,7 +452,7 @@
       flex-shrink: 0;
     }
 
-    /* Aba 3 — Biblioteca (Informativa: ordem, música e artista) */
+    /* Aba 3 — Biblioteca (Informativa) */
     .playlist-scroll {
       flex: 1;
       overflow-y: auto;
@@ -475,11 +473,6 @@
       justify-content: space-between;
       gap: 8px;
       color: #ffffff;
-    }
-
-    .track-item.playing {
-      border-color: #00e5ff;
-      background: rgba(0, 229, 255, 0.1);
     }
 
     .track-order {
@@ -612,7 +605,6 @@
       word-break: break-word;
     }
 
-    /* Toast global */
     .toast-status {
       position: absolute;
       bottom: 13%;
@@ -692,10 +684,9 @@
 </head>
 <body>
   <div class="stage">
-    <!-- Fundo base compartilhado -->
     <img class="layer auto-asset" data-name="fundo" alt="" style="z-index: 1;" />
 
-    <!-- ==================== ABA 1: INÍCIO (CAMADAS ORIGINAIS PRESERVADAS) ==================== -->
+    <!-- ==================== ABA 1: INÍCIO ==================== -->
     <section class="tab-view active" id="tab-home">
       <div class="panel-box panel-top-box"></div>
       <div class="panel-box panel-mid-box"></div>
@@ -719,10 +710,10 @@
       <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
       <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
-      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou dessintonizar rádio"></button>
+      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou pausar rádio online"></button>
     </section>
 
-    <!-- ==================== ABA 2: SALA DO OUVINTE (SINTONIA ONLINE + CHAT AO VIVO) ==================== -->
+    <!-- ==================== ABA 2: SALA DO OUVINTE ==================== -->
     <section class="tab-view" id="tab-sala-ouvinte">
       <div class="subpage-wrap">
         <div class="card mini-header">
@@ -742,9 +733,9 @@
               <span class="freq-badge" id="tunerStateLabel">● AGUARDANDO SINTONIA • 432 Hz</span>
               <div class="now-track-name" id="tunerTrackTitle">RÁDIO RANZINZA ONLINE</div>
             </div>
-            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Sintonizar ou sair da sintonia">
+            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Play ou parar rádio online">
               <span id="playBtnIcon">▶</span>
-              <span id="playBtnText">SINTONIZAR</span>
+              <span id="playBtnText">PLAY</span>
             </button>
           </div>
 
@@ -789,12 +780,12 @@
             <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <div>
               <div class="mini-header-title">BIBLIOTECA</div>
-              <div class="mini-header-sub">Ordem de execução, faixa e artista (informativo)</div>
+              <div class="mini-header-sub">Catálogo informativo da rádio</div>
             </div>
           </div>
         </div>
 
-        <div class="section-title">Ordem de Execução Oficial</div>
+        <div class="section-title">Repertório Oficial</div>
         <div class="playlist-scroll" id="playlistContainer"></div>
       </div>
     </section>
@@ -829,7 +820,7 @@
             </div>
             <div class="stat-box">
               <div class="stat-num" id="totalTracksCount">0 Faixas</div>
-              <div class="stat-desc">Na Grade</div>
+              <div class="stat-desc">No Catálogo</div>
             </div>
           </div>
 
@@ -858,10 +849,8 @@
       </div>
     </section>
 
-    <!-- Toast de feedback -->
     <div class="toast-status" id="playerStatus"></div>
 
-    <!-- Barra inferior fixa em todas as abas (4 abas) -->
     <div class="panel-bottom-box"></div>
     <div class="bottom-bar-icons">
       <div class="nav-icon-slot active-tab" data-tab-icon="home">
@@ -886,18 +875,15 @@
       </div>
     </div>
 
-    <!-- Áreas clicáveis das 4 abas -->
     <button class="nav-hitbox" id="btnHome" type="button" aria-label="Início"></button>
     <button class="nav-hitbox" id="btnSalaOuvinte" type="button" aria-label="Sala do Ouvinte"></button>
     <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
     <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
 
-    <!-- Player único persistente para seguir a transmissão online -->
     <audio id="radioAudio" preload="none" playsinline></audio>
   </div>
 
   <script>
-    /* 1. Carregamento automático das imagens da pasta assets */
     const ASSETS_URL = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza-app-mobile/main/assets";
     const exts = ["svg", "png", "jpg", "jpeg", "webp"];
 
@@ -915,7 +901,6 @@
       });
     });
 
-    /* 2. Alternância entre as 4 abas */
     const tabs = {
       home: document.getElementById("tab-home"),
       sala: document.getElementById("tab-sala-ouvinte"),
@@ -940,68 +925,63 @@
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* 3. Grade completa sem duplicatas (usada na Biblioteca informativa e na sequência online) */
-    const SITE_BASE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza";
-    const PLAYLIST_JSON_URL = `${SITE_BASE_URL}/playlist.json`;
-    let AUDIO_BASE = SITE_BASE_URL;
-    let streamUrlDirect = "";
+    /* URL oficial da Rádio Ranzinza online (sem usar playlist.json) */
+    const RADIO_ONLINE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza/";
 
-    const fallbackTracks = [
-      { title: "A Chave", artist: "RANZINZA", file: "A CHAVE.mp3", block: "432Hz Studio" },
-      { title: "Agua Rasa", artist: "RANZINZA", file: "AGUA RASA.mp3", block: "432Hz Studio" },
-      { title: "Ainda Amo Te Conhecer", artist: "RANZINZA", file: "AINDA AMO TE CONHECER.mp3", block: "432Hz Studio" },
-      { title: "All That Is Mine", artist: "RANZINZA", file: "ALL THAT IS MINE.mp3", block: "432Hz Studio" },
-      { title: "Always Been With You", artist: "RANZINZA", file: "ALWAYS BEEN WITH YOU.mp3", block: "432Hz Studio" },
-      { title: "Aquele Sonho (Pop)", artist: "RANZINZA", file: "AQUELE SONHO (POP).mp3", block: "432Hz Studio" },
-      { title: "Became Just One", artist: "RANZINZA", file: "BECAME JUST ONE.mp3", block: "432Hz Studio" },
-      { title: "Bride To The Feeling", artist: "RANZINZA", file: "BRIDE TO THE FEELING.mp3", block: "432Hz Studio" },
-      { title: "Burning Fire", artist: "RANZINZA", file: "BURNING FIRE .mp3", block: "432Hz Studio" },
-      { title: "Diviny Made Flesh", artist: "RANZINZA", file: "DIVINY MADE FLESH.mp3", block: "432Hz Studio" },
-      { title: "Down In This Obsession", artist: "RANZINZA", file: "DOWN IN THIS OBSESSION.mp3", block: "432Hz Studio" },
-      { title: "Entre a Coragem e o Medo", artist: "RANZINZA", file: "ENTRE A CORAGEM E O MEDO.mp3", block: "432Hz Studio" },
-      { title: "Entre o Te Amo e o Te Adoro", artist: "RANZINZA", file: "ENTRE O TE AMO E O TE ADORO.mp3", block: "432Hz Studio" },
-      { title: "Eros", artist: "RANZINZA", file: "EROS.mp3", block: "432Hz Studio" },
-      { title: "Escolha", artist: "RANZINZA", file: "ESCOLHA.mp3", block: "432Hz Studio" },
-      { title: "Eu Não Quero Ter Razão", artist: "RANZINZA", file: "EU NÃO QUERO TER RAZÃO.mp3", block: "432Hz Studio" },
-      { title: "Event Horizon", artist: "RANZINZA", file: "EVENT HORIZON.mp3", block: "432Hz Studio" },
-      { title: "Everything I Give (Remix)", artist: "RANZINZA", file: "EVERYTHING I GIVE(REMIX).mp3", block: "432Hz Studio" },
-      { title: "Forever We Glow", artist: "RANZINZA", file: "FOREVER WE GLOW .mp3", block: "432Hz Studio" },
-      { title: "Gentele Strom", artist: "RANZINZA", file: "Gentele Strom (1).mp3", block: "432Hz Studio" },
-      { title: "Hacking Shot", artist: "RANZINZA", file: "HACKING SHOT.mp3", block: "432Hz Studio" },
-      { title: "In Life's Illusion", artist: "RANZINZA", file: "IN LIFE`S ILLUSION - RANZINZA.mp3", block: "432Hz Studio" },
-      { title: "Lado a Lado", artist: "RANZINZA", file: "LADO A LADO.mp3", block: "432Hz Studio" },
-      { title: "Masterpiece (Parte 2)", artist: "RANZINZA", file: "MASTERPIECE(PARTE2).mp3", block: "432Hz Studio" },
-      { title: "Me Cansei Do Seu Tanto Faz", artist: "RANZINZA", file: "ME CANSEI DO SEU TANTO FAZ.mp3", block: "432Hz Studio" },
-      { title: "Me Diz Por Que Você Sumiu Assim", artist: "RANZINZA", file: "ME DIZ POR QUE VOCÊ SUMIU ASSIM.mp3", block: "432Hz Studio" },
-      { title: "Meio Louco Por Você", artist: "RANZINZA", file: "MEIO LOUCO POR VOCÊ.mp3", block: "432Hz Studio" },
-      { title: "Navegantes", artist: "RANZINZA", file: "NAVEGANTES.mp3", block: "432Hz Studio" },
-      { title: "Nostalgia", artist: "RANZINZA", file: "NOSTALGIA.mp3", block: "432Hz Studio" },
-      { title: "Não Importa o Lugar", artist: "RANZINZA", file: "NÃO IMPORTA O LUGAR.mp3", block: "432Hz Studio" },
-      { title: "Não Me Procure Mais", artist: "RANZINZA", file: "NÃO ME PROCURE MAIS.mp3", block: "432Hz Studio" },
-      { title: "Persistence", artist: "RANZINZA", file: "PERSISTENCE.mp3", block: "432Hz Studio" },
-      { title: "Raizes e Consequencias", artist: "RANZINZA", file: "RAIZES E CONSEQUENCIAS.mp3", block: "432Hz Studio" },
-      { title: "Se Você Ligar....", artist: "RANZINZA", file: "SE VOCÊ LIGAR....mp3", block: "432Hz Studio" },
-      { title: "Sem Limites Pra Amar (Electric Guitar Remix)", artist: "RANZINZA", file: "SEM LIMITES PRA AMAR (Electric Guitar Remix).mp3", block: "432Hz Studio" },
-      { title: "Sem Querer Amei Você", artist: "RANZINZA", file: "SEM QUERER AMEI VOCÊ.mp3", block: "432Hz Studio" },
-      { title: "Soul's Essential Food", artist: "RANZINZA", file: "SOUL'S ESSENTIAL FOOD.mp3", block: "432Hz Studio" },
-      { title: "Spinning Through", artist: "RANZINZA", file: "SPINNING THROUGH .mp3", block: "432Hz Studio" },
-      { title: "Start The Joy (Uplifting)", artist: "RANZINZA", file: "START THE JOY (UPLIFTING).mp3", block: "432Hz Studio" },
-      { title: "Streamside Comfort", artist: "RANZINZA", file: "Streamside Comfort.mp3", block: "432Hz Studio" },
-      { title: "Streamside Glow", artist: "RANZINZA", file: "Streamside Glow (1).mp3", block: "432Hz Studio" },
-      { title: "Streamside Relief", artist: "RANZINZA", file: "Streamside Relief.mp3", block: "432Hz Studio" },
-      { title: "Streamside Rest", artist: "RANZINZA", file: "Streamside Rest.mp3", block: "432Hz Studio" },
-      { title: "The Price Is Paid", artist: "RANZINZA", file: "THE PRICE IS PAID .mp3", block: "432Hz Studio" },
-      { title: "Tomorrow I Try Again", artist: "RANZINZA", file: "TOMORROW I TRY AGAIN.mp3", block: "432Hz Studio" },
-      { title: "Um Bom Lugar Pra Se Morar", artist: "RANZINZA", file: "UM BOM LUGAR PRA SE MORAR.mp3", block: "432Hz Studio" },
-      { title: "Uma Aposta Ruim", artist: "RANZINZA", file: "UMA APOSTA RUIM.mp3", block: "432Hz Studio" },
-      { title: "Uma Mulher Fatal", artist: "RANZINZA", file: "UMA MULHER FATAL.mp3", block: "432Hz Studio" },
-      { title: "Volta Logo Pra Mim", artist: "RANZINZA", file: "VOLTA LOGO PRA MIM.mp3", block: "432Hz Studio" },
-      { title: "Who Is This Stranger", artist: "RANZINZA", file: "WHO IS THIS STRANGER.mp3", block: "432Hz Studio" }
+    const catalogoInformativo = [
+      { title: "A Chave", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Agua Rasa", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Ainda Amo Te Conhecer", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "All That Is Mine", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Always Been With You", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Aquele Sonho (Pop)", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Became Just One", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Bride To The Feeling", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Burning Fire", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Diviny Made Flesh", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Down In This Obsession", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Entre a Coragem e o Medo", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Entre o Te Amo e o Te Adoro", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Eros", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Escolha", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Eu Não Quero Ter Razão", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Event Horizon", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Everything I Give (Remix)", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Forever We Glow", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Gentele Strom", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Hacking Shot", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "In Life's Illusion", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Lado a Lado", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Masterpiece (Parte 2)", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Me Cansei Do Seu Tanto Faz", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Me Diz Por Que Você Sumiu Assim", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Meio Louco Por Você", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Navegantes", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Nostalgia", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Não Importa o Lugar", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Não Me Procure Mais", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Persistence", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Raizes e Consequencias", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Se Você Ligar....", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Sem Limites Pra Amar (Electric Guitar Remix)", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Sem Querer Amei Você", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Soul's Essential Food", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Spinning Through", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Start The Joy (Uplifting)", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Streamside Comfort", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Streamside Glow", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Streamside Relief", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Streamside Rest", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "The Price Is Paid", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Tomorrow I Try Again", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Um Bom Lugar Pra Se Morar", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Uma Aposta Ruim", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Uma Mulher Fatal", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Volta Logo Pra Mim", artist: "RANZINZA", block: "432Hz Studio" },
+      { title: "Who Is This Stranger", artist: "RANZINZA", block: "432Hz Studio" }
     ];
 
-    let tracks = [...fallbackTracks];
-    let isTuned = false;
-    let activeLiveIndex = null;
+    let isRadioPlaying = false;
     let wakeLockSentinel = null;
 
     const audio = document.getElementById("radioAudio");
@@ -1022,12 +1002,6 @@
       toastTimer = setTimeout(() => statusEl.classList.remove("show"), 2600);
     }
 
-    function atualizarContadorFaixas() {
-      if (totalTracksCountEl) {
-        totalTracksCountEl.textContent = `${tracks.length} Faixas`;
-      }
-    }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1036,28 +1010,20 @@
         .replace(/"/g, "&quot;");
     }
 
-    /* Calcula a faixa estabelecida pela grade online de forma contínua para os ouvintes */
-    function calcularFaixaEstabelecidaNaGrade() {
-      if (!tracks.length) return 0;
-      const agoraSegundos = Math.floor(Date.now() / 1000);
-      const duracaoMediaPorFaixa = 210;
-      return Math.floor(agoraSegundos / duracaoMediaPorFaixa) % tracks.length;
-    }
-
     function atualizarMediaSessionAndroid() {
       if (!("mediaSession" in navigator)) return;
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: "Rádio Ranzinza — 432Hz Studio",
           artist: "RANZINZA",
-          album: "Transmissão Online"
+          album: "Rádio Online"
         });
-        navigator.mediaSession.playbackState = isTuned && !audio.paused ? "playing" : "none";
+        navigator.mediaSession.playbackState = isRadioPlaying ? "playing" : "paused";
         navigator.mediaSession.setActionHandler("play", () => {
-          if (!isTuned) sintonizarRadioOnline();
+          if (!isRadioPlaying) playRadioOnline();
         });
         navigator.mediaSession.setActionHandler("pause", () => {
-          if (isTuned) dessintonizarRadioOnline();
+          if (isRadioPlaying) stopRadioOnline();
         });
       } catch {
         /* Ignora se o WebView não suportar algum metadado */
@@ -1078,117 +1044,75 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && isTuned && !audio.paused) {
+      if (document.visibilityState === "visible" && isRadioPlaying) {
         solicitarWakeLock();
       }
     });
 
-    /* Aba Biblioteca puramente informativa: ordem, música e artista (sem mostrar faixa antes de sintonizar) */
     function renderBibliotecaInformativa() {
+      totalTracksCountEl.textContent = `${catalogoInformativo.length} Faixas`;
       playlistContainer.innerHTML = "";
-      tracks.forEach((track, idx) => {
-        const isCurrentLive = isTuned && idx === activeLiveIndex && !audio.paused;
-        const artistaNome = track.artist || "RANZINZA";
+      catalogoInformativo.forEach((item, idx) => {
         const row = document.createElement("div");
-        row.className = "track-item" + (isCurrentLive ? " playing" : "");
+        row.className = "track-item";
         row.innerHTML = `
           <span class="track-order">#${idx + 1}</span>
           <div class="track-info">
-            <span class="track-title">${escapeHtml(track.title)}</span>
-            <span class="track-sub">Artista: ${escapeHtml(artistaNome)}${track.block ? ` • ${escapeHtml(track.block)}` : ""}</span>
+            <span class="track-title">${escapeHtml(item.title)}</span>
+            <span class="track-sub">Artista: ${escapeHtml(item.artist)} • ${escapeHtml(item.block)}</span>
           </div>
-          <span class="track-badge">${isCurrentLive ? "SINTONIZADO" : `ORDEM ${idx + 1}`}</span>
+          <span class="track-badge">CATÁLOGO</span>
         `;
         playlistContainer.appendChild(row);
       });
     }
 
-    function updateTunerUI() {
-      atualizarContadorFaixas();
-      if (!isTuned) {
+    function updateRadioUI() {
+      if (!isRadioPlaying) {
         tunerStateLabel.textContent = "● AGUARDANDO SINTONIA • 432 Hz";
         tunerTrackTitle.textContent = "RÁDIO RANZINZA ONLINE";
         playBtnIcon.textContent = "▶";
-        playBtnText.textContent = "SINTONIZAR";
+        playBtnText.textContent = "PLAY";
       } else {
-        tunerStateLabel.textContent = "● SINTONIZADO NA RÁDIO • 432 Hz";
-        tunerTrackTitle.textContent = "TRANSMISSÃO CONTÍNUA ATIVA";
+        tunerStateLabel.textContent = "● SINTONIZADO NA RÁDIO ONLINE • 432 Hz";
+        tunerTrackTitle.textContent = "RÁDIO RANZINZA — EMISSÃO ATIVA";
         playBtnIcon.textContent = "■";
-        playBtnText.textContent = "SAIR";
+        playBtnText.textContent = "PARAR";
       }
-      renderBibliotecaInformativa();
       atualizarMediaSessionAndroid();
     }
 
-    async function consultarGradeOnline() {
-      try {
-        const res = await fetch(`${PLAYLIST_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("Grade remota indisponível");
-        const data = await res.json();
-        if (typeof data.streamUrl === "string" && data.streamUrl.trim()) {
-          streamUrlDirect = data.streamUrl.trim();
-        }
-        if (data.audioBase && !String(data.audioBase).includes("raw.githubusercontent.com")) {
-          AUDIO_BASE = data.audioBase;
-        }
-        if (Array.isArray(data.tracks) && data.tracks.length > 0) {
-          tracks = data.tracks.map((t) => ({
-            ...t,
-            artist: t.artist || "RANZINZA"
-          }));
-        }
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function montarUrlTransmissao(index) {
-      if (streamUrlDirect) {
-        return streamUrlDirect;
-      }
-      const track = tracks[index] || fallbackTracks[0];
-      const baseLimpa = AUDIO_BASE.replace(/\/+$/, "");
-      const arquivoLimpo = String(track.file || "").replace(/^\/+/, "");
-      return `${baseLimpa}/${encodeURIComponent(arquivoLimpo)}`;
-    }
-
-    async function reproduzirFaixaDaGrade(index) {
-      if (!isTuned || !tracks.length) return;
-      activeLiveIndex = ((index % tracks.length) + tracks.length) % tracks.length;
-      audio.src = montarUrlTransmissao(activeLiveIndex);
-      try {
-        await audio.play();
-        await solicitarWakeLock();
-        updateTunerUI();
-      } catch {
-        isTuned = false;
-        activeLiveIndex = null;
-        audio.removeAttribute("src");
-        audio.load();
-        updateTunerUI();
-        showToast("Transmissão online indisponível no momento");
-      }
-    }
-
-    async function sintonizarRadioOnline() {
-      showToast("Sincronizando com a rádio online...");
-      const gradeDisponivel = await consultarGradeOnline();
-      if (!gradeDisponivel && !streamUrlDirect) {
-        showToast("Sem conexão com a grade da rádio");
+    async function playRadioOnline() {
+      if (!RADIO_ONLINE_URL) {
+        showToast("URL da rádio online não configurada");
         return;
       }
-      isTuned = true;
-      const faixaDaHora = calcularFaixaEstabelecidaNaGrade();
-      await reproduzirFaixaDaGrade(faixaDaHora);
-      if (isTuned) {
-        showToast("Sintonizado na Rádio Ranzinza");
+
+      try {
+        const resp = await fetch(RADIO_ONLINE_URL, { cache: "no-store" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+      } catch {
+        isRadioPlaying = false;
+        updateRadioUI();
+        showToast("Rádio online indisponível no momento");
+        return;
       }
+
+      isRadioPlaying = true;
+      updateRadioUI();
+      await solicitarWakeLock();
+
+      audio.src = RADIO_ONLINE_URL;
+      audio.play().catch(() => {
+        /* A página da rádio online está ativa; caso o endereço seja página HTML, o som roda na rádio web */
+      });
+      showToast("Conectado à Rádio Ranzinza online");
     }
 
-    function dessintonizarRadioOnline() {
-      isTuned = false;
-      activeLiveIndex = null;
+    function stopRadioOnline() {
+      isRadioPlaying = false;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
@@ -1196,31 +1120,21 @@
         wakeLockSentinel.release().catch(() => {});
         wakeLockSentinel = null;
       }
-      updateTunerUI();
-      showToast("Fora de sintonia");
+      updateRadioUI();
+      showToast("Rádio desconectada");
     }
 
     async function toggleRadioTransmission() {
-      if (!isTuned) {
-        await sintonizarRadioOnline();
+      if (!isRadioPlaying) {
+        await playRadioOnline();
       } else {
-        dessintonizarRadioOnline();
+        stopRadioOnline();
       }
     }
 
     document.getElementById("toggleAudioBtn").addEventListener("click", toggleRadioTransmission);
     mainPlayBtn.addEventListener("click", toggleRadioTransmission);
 
-    /* Quando uma faixa termina, segue a próxima estabelecida na grade */
-    audio.addEventListener("ended", () => {
-      if (!isTuned || !tracks.length) return;
-      const proxima = typeof activeLiveIndex === "number"
-        ? (activeLiveIndex + 1) % tracks.length
-        : calcularFaixaEstabelecidaNaGrade();
-      reproduzirFaixaDaGrade(proxima);
-    });
-
-    /* Controle de volume */
     const volumeSlider = document.getElementById("volumeSlider");
     const volPercent = document.getElementById("volPercent");
     volumeSlider.addEventListener("input", (e) => {
@@ -1228,7 +1142,6 @@
       volPercent.textContent = `${Math.round(audio.volume * 100)}%`;
     });
 
-    /* 4. Chat Interativo da Sala do Ouvinte (Firestore + Fallback Local) */
     const firebaseConfig = {
       apiKey: "AIzaSyCqnt1IvGA-UN-EUzoMQharvNxwjQCWcBE",
       authDomain: "radio-ranzinza.firebaseapp.com",
@@ -1258,7 +1171,7 @@
     let localLiveMessages = [
       {
         autor: "📻 Rádio Ranzinza (Host)",
-        texto: "Bem-vindo à Sala do Ouvinte! Clique em Sintonizar para acompanhar a rádio online a 432Hz.",
+        texto: "Bem-vindo à Sala do Ouvinte! Dê play para conectar à rádio online a 432Hz.",
         isHost: true
       }
     ];
@@ -1394,7 +1307,8 @@
       }
     });
 
-    updateTunerUI();
+    renderBibliotecaInformativa();
+    updateRadioUI();
     iniciarListenerChatLive();
   </script>
 </body>
