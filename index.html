@@ -20,7 +20,7 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* Proporção mobile fiel ao ConstraintLayout do activity_main.xml */
+    /* Proporção mobile fiel à arte */
     .stage {
       position: relative;
       width: 100%;
@@ -30,7 +30,7 @@
       background: #0b0f14;
     }
 
-    /* Camadas full-screen (match_parent x match_parent + fitXY) */
+    /* Camadas full-screen pré-posicionadas */
     .layer {
       position: absolute;
       inset: 0;
@@ -40,142 +40,130 @@
       pointer-events: none;
     }
 
-    /* Capa do Robô (@+id/imgRobo): 150dp x 150dp centralizado + centerCrop */
+    /* Card do Robô (@drawable/imagemrobo) na seção Playlist */
     .img-robo {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 150px;
-      height: 150px;
+      left: 5.5%;
+      right: 5.5%;
+      top: 52.5%;
+      width: 89%;
+      height: 33.5%;
       object-fit: cover;
-      border-radius: 16px;
-      z-index: 4;
+      border-radius: 22px;
+      z-index: 5;
       pointer-events: none;
     }
 
-    /* Botão/onda sonora para tocar ou pausar a rádio */
+    /* Onda sonora recortada posicionada no painel médio */
+    .onda-sonora {
+      position: absolute;
+      top: 38.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68%;
+      height: auto;
+      object-fit: contain;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    /* Ícones recortados da barra inferior (Home e Biblioteca) */
+    .nav-icon-crop {
+      position: absolute;
+      bottom: 4.2%;
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      z-index: 15;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    #iconHomeCrop { left: 13%; }
+    #iconBibliotecaCrop { left: 61.5%; }
+
+    /* Área clicável invisível sobre a onda sonora para Play/Pause */
     .wave-zone {
       position: absolute;
-      left: 14%;
-      right: 14%;
-      top: 66%;
-      height: 7%;
-      background: rgba(0, 229, 255, 0.08);
-      border: 1px solid rgba(0, 229, 255, 0.35);
+      left: 12%;
+      right: 12%;
+      top: 37%;
+      height: 8%;
+      background: transparent;
+      border: none;
       border-radius: 999px;
-      color: #e6f7ff;
-      font-size: 12px;
-      font-weight: bold;
       cursor: pointer;
       z-index: 20;
     }
 
+    .wave-zone:active {
+      background: rgba(0, 229, 255, 0.12);
+    }
+
+    /* Aviso discreto de status */
     .toast-status {
       position: absolute;
-      top: 74%;
+      top: 45.2%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 11px;
+      font-size: 10px;
       color: #00e5ff;
-      background: rgba(0, 0, 0, 0.65);
-      padding: 3px 10px;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 2px 10px;
       border-radius: 999px;
       z-index: 22;
       white-space: nowrap;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast-status.show {
+      opacity: 1;
     }
 
     /* Áreas de toque dos 4 botões inferiores */
     .nav-hitbox {
       position: absolute;
-      bottom: 1.5%;
-      height: 9%;
-      width: 22%;
+      bottom: 2.5%;
+      height: 8.5%;
+      width: 21%;
       background: transparent;
       border: none;
       cursor: pointer;
       z-index: 25;
     }
 
-    #btnHome { left: 4%; }
-    #btnSintonizar { left: 27%; }
+    #btnHome { left: 5%; }
+    #btnSintonizar { left: 28%; }
     #btnBiblioteca { left: 51%; }
     #btnPerfil { left: 74%; }
   </style>
 </head>
 <body>
   <div class="stage">
-    <!-- Fundo (@drawable/fundo) -->
+    <!-- 1. Fundo base -->
     <img class="layer auto-asset" data-name="fundo" alt="Fundo" style="z-index: 1;" />
 
-    <!-- Camada Superior (@drawable/painel_supeiror) -->
-    <img class="layer auto-asset" data-name="painel_supeiror" alt="Camada superior" style="z-index: 2;" />
+    <!-- 2. Painéis estruturais -->
+    <img class="layer auto-asset" data-name="painel_superior" alt="Painel superior" style="z-index: 2;" />
+    <img class="layer auto-asset" data-name="painel_medio" alt="Painel médio" style="z-index: 3;" />
+    <img class="layer auto-asset" data-name="painel_inferior" alt="Painel inferior" style="z-index: 4;" />
 
-    <!-- Camada Média (@drawable/painel_medio) -->
-    <img class="layer auto-asset" data-name="painel_medio" alt="Camada média" style="z-index: 3;" />
-
-    <!-- Capa do Robô (@drawable/imagemrobo): 150x150 centralizado -->
+    <!-- 3. Card do Robô e moldura -->
     <img class="img-robo auto-asset" data-name="imagemrobo" alt="Capa do Robô" />
+    <img class="layer auto-asset" data-name="painel_imagem" alt="Moldura da imagem" style="z-index: 6;" />
 
-    <!-- Camada Inferior (@drawable/painel_inferior) -->
-    <img class="layer auto-asset" data-name="painel_inferior" alt="Camada inferior" style="z-index: 5;" />
+    <!-- 4. Cabeçalho (Microfone, Rádio Ranzinza, 432Hz Studio) -->
+    <img class="layer auto-asset" data-name="mic_um" alt="Microfone cabeçalho" style="z-index: 7;" />
+    <img class="layer auto-asset" data-name="radio_ranzinza" alt="Rádio Ranzinza" style="z-index: 7;" />
+    <img class="layer auto-asset" data-name="432hz_studio" alt="432Hz Studio" style="z-index: 7;" />
 
-    <!-- Controle de reprodução -->
-    <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio">
-      RÁDIO RANZINZA — PLAY / PAUSE
-    </button>
-    <div class="toast-status" id="playerStatus">Layout sincronizado com activity_main.xml</div>
+    <!-- 5. Painel Médio (Now Playing, Emissão Oficial e Onda Sonora) -->
+    <img class="layer auto-asset" data-name="now_playing" alt="Now Playing" style="z-index: 8;" />
+    <img class="layer auto-asset" data-name="emissao_em_sequencia" alt="Emissão Oficial em Sequência" style="z-index: 8;" />
+    <img class="onda-sonora auto-asset" data-name="onda_sonora" alt="Onda Sonora" />
 
-    <!-- Áreas clicáveis da navegação inferior -->
-    <button class="nav-hitbox" id="btnHome" type="button" aria-label="Início"></button>
-    <button class="nav-hitbox" id="btnSintonizar" type="button" aria-label="Sintonizar"></button>
-    <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
-    <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
-
-    <audio id="radioAudio" preload="none"></audio>
-  </div>
-
-  <script>
-    const exts = ["png", "jpg", "jpeg", "webp", "svg"];
-
-    document.querySelectorAll("img.auto-asset").forEach((img) => {
-      const baseName = img.dataset.name;
-      let idx = 0;
-      img.src = `./assets/${baseName}.${exts[idx]}`;
-      img.addEventListener("error", () => {
-        idx += 1;
-        if (idx < exts.length) {
-          img.src = `./assets/${baseName}.${exts[idx]}`;
-        } else {
-          img.style.display = "none";
-        }
-      });
-    });
-
-    const STREAM_URL = "";
-    const audio = document.getElementById("radioAudio");
-    const btn = document.getElementById("toggleAudioBtn");
-    const statusEl = document.getElementById("playerStatus");
-
-    btn.addEventListener("click", async () => {
-      if (!STREAM_URL) {
-        statusEl.textContent = "Camadas prontas — falta só o link do stream";
-        return;
-      }
-      if (audio.src !== STREAM_URL) audio.src = STREAM_URL;
-      if (audio.paused) {
-        try {
-          await audio.play();
-          statusEl.textContent = "Emissão oficial no ar";
-        } catch {
-          statusEl.textContent = "Erro ao iniciar áudio";
-        }
-      } else {
-        audio.pause();
-        statusEl.textContent = "Emissão pausada";
-      }
-    });
-  </script>
-</body>
-</html>
+    <!-- 6. Seção Playlist (Título, Badge do Microfone Azul e Legenda) -->
+    <img class="layer auto-asset" data-name="playlist" alt="Playlist" style="z-index: 10;" />
+    <img class
