@@ -550,7 +550,7 @@
         <div class="card tuner-card">
           <span class="freq-badge">● SINAL OFICIAL • 432 Hz</span>
           <div class="cyan-label" id="tunerStateLabel">PRONTO PARA TRANSMISSÃO</div>
-          <div class="now-track-name" id="tunerTrackTitle">A CHAVE</div>
+          <div class="now-track-name" id="tunerTrackTitle">CARREGANDO...</div>
 
           <div class="player-controls">
             <button class="ctrl-btn" id="prevTrackBtn" type="button" aria-label="Faixa anterior">⏮</button>
@@ -627,7 +627,7 @@
             <div class="stat-desc">Afinação Studio</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num" id="totalTracksCount">9 Faixas</div>
+            <div class="stat-num" id="totalTracksCount">0 Faixas</div>
             <div class="stat-desc">No Catálogo</div>
           </div>
         </div>
@@ -720,19 +720,10 @@
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* 3. Catálogo MP3 conectado ao repositório radio-ranzinza */
-    const AUDIO_BASE = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main";
-    const tracks = [
-      { title: "A CHAVE", file: "A CHAVE.mp3" },
-      { title: "AGUA RASA", file: "AGUA RASA.mp3" },
-      { title: "AINDA AMO TE CONHECER", file: "AINDA AMO TE CONHECER.mp3" },
-      { title: "ALL THAT IS MINE", file: "ALL THAT IS MINE.mp3" },
-      { title: "ALWAYS BEEN WITH YOU", file: "ALWAYS BEEN WITH YOU.mp3" },
-      { title: "AQUELE SONHO (POP)", file: "AQUELE SONHO (POP).mp3" },
-      { title: "BECAME JUST ONE", file: "BECAME JUST ONE.mp3" },
-      { title: "BRIDE TO THE FEELING", file: "BRIDE TO THE FEELING.mp3" },
-      { title: "BURNING FIRE", file: "BURNING FIRE .mp3" }
-    ];
+    /* 3. Catálogo MP3 carregado do playlist.json */
+    const PLAYLIST_JSON_URL = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main/playlist.json";
+    let AUDIO_BASE = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main";
+    let tracks = [];
 
     let currentIndex = 0;
     let autoNext = true;
@@ -744,6 +735,7 @@
     const tunerStateLabel = document.getElementById("tunerStateLabel");
     const mainPlayBtn = document.getElementById("mainPlayBtn");
     const playlistContainer = document.getElementById("playlistContainer");
+    const totalTracksCountEl = document.getElementById("totalTracksCount");
     let toastTimer;
 
     function showToast(msg) {
@@ -753,8 +745,18 @@
       toastTimer = setTimeout(() => statusEl.classList.remove("show"), 2600);
     }
 
+    function atualizarContadorFaixas() {
+      if (totalTracksCountEl) {
+        totalTracksCountEl.textContent = `${tracks.length} Faixas`;
+      }
+    }
+
     function renderPlaylist() {
       playlistContainer.innerHTML = "";
+      if (!tracks.length) {
+        playlistContainer.innerHTML = `<div class="track-sub">Nenhuma faixa carregada.</div>`;
+        return;
+      }
       tracks.forEach((track, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -762,7 +764,7 @@
         btn.innerHTML = `
           <div class="track-info">
             <span class="track-title">${track.title}</span>
-            <span class="track-sub">Rádio Ranzinza • 432Hz Studio</span>
+            <span class="track-sub">${track.block || "Rádio Ranzinza"} • 432Hz Studio</span>
           </div>
           <span class="track-badge">${idx === currentIndex && !audio.paused ? "NO AR" : "TOCAR"}</span>
         `;
@@ -772,18 +774,27 @@
     }
 
     function updatePlayerUI() {
+      if (!tracks.length) {
+        tunerTrackTitle.textContent = "SEM FAIXAS";
+        atualizarContadorFaixas();
+        renderPlaylist();
+        return;
+      }
       const current = tracks[currentIndex];
       tunerTrackTitle.textContent = current.title;
       const isPlaying = !audio.paused && !!audio.src;
       mainPlayBtn.textContent = isPlaying ? "⏸" : "▶";
       tunerStateLabel.textContent = isPlaying ? "EMISSÃO OFICIAL NO AR" : "TRANSMISSÃO PAUSADA";
+      atualizarContadorFaixas();
       renderPlaylist();
     }
 
     async function playTrack(idx) {
+      if (!tracks.length) return;
       currentIndex = (idx + tracks.length) % tracks.length;
       const track = tracks[currentIndex];
-      audio.src = `${AUDIO_BASE}/${encodeURIComponent(track.file)}`;
+      const baseLimpa = AUDIO_BASE.replace(/\/+$/, "");
+      audio.src = `${baseLimpa}/${encodeURIComponent(track.file)}`;
       try {
         await audio.play();
         showToast(`Tocando: ${track.title}`);
@@ -794,6 +805,7 @@
     }
 
     async function togglePlayPause() {
+      if (!tracks.length) return;
       if (!audio.src) {
         await playTrack(currentIndex);
         return;
@@ -812,19 +824,38 @@
       updatePlayerUI();
     }
 
+    async function carregarPlaylistApp() {
+      try {
+        const res = await fetch(`${PLAYLIST_JSON_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Falha ao buscar playlist.json");
+        const data = await res.json();
+        if (data.audioBase) AUDIO_BASE = data.audioBase;
+        if (Array.isArray(data.tracks) && data.tracks.length > 0) {
+          tracks = data.tracks;
+          currentIndex = 0;
+        }
+      } catch {
+        showToast("Erro ao carregar playlist.json");
+      }
+      updatePlayerUI();
+    }
+
     document.getElementById("toggleAudioBtn").addEventListener("click", togglePlayPause);
     mainPlayBtn.addEventListener("click", togglePlayPause);
 
     document.getElementById("nextTrackBtn").addEventListener("click", () => {
+      if (!tracks.length) return;
       const nextIdx = shuffleMode ? Math.floor(Math.random() * tracks.length) : currentIndex + 1;
       playTrack(nextIdx);
     });
 
     document.getElementById("prevTrackBtn").addEventListener("click", () => {
+      if (!tracks.length) return;
       playTrack(currentIndex - 1);
     });
 
     audio.addEventListener("ended", () => {
+      if (!tracks.length) return;
       if (autoNext) {
         const nextIdx = shuffleMode ? Math.floor(Math.random() * tracks.length) : currentIndex + 1;
         playTrack(nextIdx);
@@ -865,7 +896,7 @@
       autoNextToggle.classList.toggle("off", !autoNext);
     });
 
-    renderPlaylist();
+    carregarPlaylistApp();
   </script>
 </body>
 </html>
