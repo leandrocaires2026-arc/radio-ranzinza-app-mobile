@@ -731,7 +731,7 @@
           <div class="tuner-top-row">
             <div class="tuner-track-box">
               <span class="freq-badge" id="tunerStateLabel">● AGUARDANDO SINTONIA • 432 Hz</span>
-              <div class="now-track-name" id="tunerTrackTitle">RÁDIO RANZINZA ONLINE</div>
+              <div class="now-track-name" id="tunerTrackTitle">RÁDIO RANZINZA — 432Hz STUDIO</div>
             </div>
             <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Play ou parar rádio online">
               <span id="playBtnIcon">▶</span>
@@ -925,8 +925,9 @@
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* URL oficial da Rádio Ranzinza online (sem usar playlist.json) */
-    const RADIO_ONLINE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza/";
+    /* Integração direta com o código index.html da rádio online (sem usar playlist.json) */
+    const RADIO_BASE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza/";
+    const RADIO_INDEX_URL = `${RADIO_BASE_URL}index.html`;
 
     const catalogoInformativo = [
       { title: "A Chave", artist: "RANZINZA", block: "432Hz Studio" },
@@ -983,6 +984,9 @@
 
     let isRadioPlaying = false;
     let wakeLockSentinel = null;
+    let gradeDaRadio = [];
+    let indiceAtualGrade = 0;
+    let faixaAtualNome = "RÁDIO RANZINZA — 432Hz STUDIO";
 
     const audio = document.getElementById("radioAudio");
     const statusEl = document.getElementById("playerStatus");
@@ -1014,9 +1018,9 @@
       if (!("mediaSession" in navigator)) return;
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: "Rádio Ranzinza — 432Hz Studio",
+          title: faixaAtualNome,
           artist: "RANZINZA",
-          album: "Rádio Online"
+          album: "Rádio Ranzinza • 432Hz"
         });
         navigator.mediaSession.playbackState = isRadioPlaying ? "playing" : "paused";
         navigator.mediaSession.setActionHandler("play", () => {
@@ -1067,48 +1071,143 @@
       });
     }
 
+    function extrairFaixasDoHtml(htmlText) {
+      const regex = /\{\s*title\s*:\s*"([^"]+)"\s*,\s*url\s*:\s*"([^"]+)"(?:\s*,\s*duration\s*:\s*(\d+))?\s*\}/g;
+      const encontradas = [];
+      let match;
+      while ((match = regex.exec(htmlText)) !== null) {
+        encontradas.push({
+          type: "music",
+          title: match[1],
+          url: match[2],
+          duration: Number(match[3]) || 210
+        });
+      }
+      return encontradas;
+    }
+
+    function montarGradeComFaixas(faixasBase) {
+      const fila = [];
+      let contador = 0;
+      faixasBase.forEach((musica) => {
+        fila.push({ type: "music", ...musica });
+        contador += 1;
+        if (contador % 3 === 0) {
+          fila.push({
+            type: "jingle",
+            title: "Rádio Ranzinza — 432Hz Studio",
+            url: "",
+            duration: 12
+          });
+        }
+      });
+      return fila;
+    }
+
+    function calcularIndicePeloHorario(fila) {
+      if (!fila.length) return 0;
+      const agora = new Date();
+      const segundosDesdeMeiaNoite = agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+      let acumulado = 0;
+      for (let i = 0; i < fila.length; i += 1) {
+        const duracao = fila[i].duration || 210;
+        if (segundosDesdeMeiaNoite >= acumulado && segundosDesdeMeiaNoite < acumulado + duracao) {
+          return i;
+        }
+        acumulado += duracao;
+      }
+      return segundosDesdeMeiaNoite % fila.length;
+    }
+
+    async function carregarGradeDoIndexRadio() {
+      const resp = await fetch(RADIO_INDEX_URL, { cache: "no-store" });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const htmlText = await resp.text();
+      const faixasExtraidas = extrairFaixasDoHtml(htmlText);
+      if (!faixasExtraidas.length) {
+        throw new Error("Nenhuma faixa encontrada no index da rádio");
+      }
+      gradeDaRadio = montarGradeComFaixas(faixasExtraidas);
+      indiceAtualGrade = calcularIndicePeloHorario(gradeDaRadio);
+    }
+
     function updateRadioUI() {
       if (!isRadioPlaying) {
         tunerStateLabel.textContent = "● AGUARDANDO SINTONIA • 432 Hz";
-        tunerTrackTitle.textContent = "RÁDIO RANZINZA ONLINE";
+        tunerTrackTitle.textContent = faixaAtualNome;
         playBtnIcon.textContent = "▶";
         playBtnText.textContent = "PLAY";
       } else {
-        tunerStateLabel.textContent = "● SINTONIZADO NA RÁDIO ONLINE • 432 Hz";
-        tunerTrackTitle.textContent = "RÁDIO RANZINZA — EMISSÃO ATIVA";
+        tunerStateLabel.textContent = "● NO AR NA RÁDIO ONLINE • 432 Hz";
+        tunerTrackTitle.textContent = faixaAtualNome;
         playBtnIcon.textContent = "■";
         playBtnText.textContent = "PARAR";
       }
       atualizarMediaSessionAndroid();
     }
 
-    async function playRadioOnline() {
-      if (!RADIO_ONLINE_URL) {
-        showToast("URL da rádio online não configurada");
+    function tocarFaixaDaGrade(tentativasPuladas = 0) {
+      if (!isRadioPlaying || !gradeDaRadio.length) return;
+      if (tentativasPuladas >= gradeDaRadio.length) {
+        showToast("Sem áudio disponível na grade agora");
         return;
       }
 
+      if (indiceAtualGrade >= gradeDaRadio.length) {
+        indiceAtualGrade = 0;
+      }
+
+      const item = gradeDaRadio[indiceAtualGrade];
+      faixaAtualNome = item.title;
+      updateRadioUI();
+
+      if (item.type === "jingle" || !item.url) {
+        setTimeout(() => {
+          if (!isRadioPlaying) return;
+          indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
+          tocarFaixaDaGrade(tentativasPuladas + 1);
+        }, 3500);
+        return;
+      }
+
+      const srcUrl = item.url.startsWith("http") ? item.url : `${RADIO_BASE_URL}${item.url}`;
+      audio.src = srcUrl;
+      audio.play().catch(() => {
+        indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
+        tocarFaixaDaGrade(tentativasPuladas + 1);
+      });
+    }
+
+    audio.addEventListener("ended", () => {
+      if (!isRadioPlaying || !gradeDaRadio.length) return;
+      indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
+      tocarFaixaDaGrade(0);
+    });
+
+    audio.addEventListener("error", () => {
+      if (!isRadioPlaying || !gradeDaRadio.length) return;
+      indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
+      tocarFaixaDaGrade(1);
+    });
+
+    async function playRadioOnline() {
       try {
-        const resp = await fetch(RADIO_ONLINE_URL, { cache: "no-store" });
-        if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
+        if (!gradeDaRadio.length) {
+          await carregarGradeDoIndexRadio();
         }
       } catch {
         isRadioPlaying = false;
         updateRadioUI();
-        showToast("Rádio online indisponível no momento");
+        showToast("Não foi possível ler o index da rádio");
         return;
       }
 
       isRadioPlaying = true;
-      updateRadioUI();
       await solicitarWakeLock();
-
-      audio.src = RADIO_ONLINE_URL;
-      audio.play().catch(() => {
-        /* A página da rádio online está ativa; caso o endereço seja página HTML, o som roda na rádio web */
-      });
-      showToast("Conectado à Rádio Ranzinza online");
+      tocarFaixaDaGrade(0);
+      showToast(`Tocando: ${faixaAtualNome}`);
     }
 
     function stopRadioOnline() {
@@ -1121,7 +1220,7 @@
         wakeLockSentinel = null;
       }
       updateRadioUI();
-      showToast("Rádio desconectada");
+      showToast("Rádio pausada");
     }
 
     async function toggleRadioTransmission() {
@@ -1171,7 +1270,7 @@
     let localLiveMessages = [
       {
         autor: "📻 Rádio Ranzinza (Host)",
-        texto: "Bem-vindo à Sala do Ouvinte! Dê play para conectar à rádio online a 432Hz.",
+        texto: "Bem-vindo à Sala do Ouvinte! Dê play para sintonizar a rádio online a 432Hz.",
         isHost: true
       }
     ];
