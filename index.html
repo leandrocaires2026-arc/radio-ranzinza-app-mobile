@@ -59,6 +59,8 @@
     .tab-view {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       display: none;
     }
 
@@ -66,34 +68,53 @@
       display: block;
     }
 
-    /* ================= ABA 1 (ORIGINAL COM CAMADAS SVG) ================= */
+    /* ================= ABA 1 (FUNDO, SOBRE-FUNDO E CAMADAS) ================= */
     .layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
       pointer-events: none;
+    }
+
+    img.layer[data-name="fundo"] {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .panel-box {
       position: absolute;
       left: 5.5%;
       right: 5.5%;
+      width: 89%;
       background: #0b0f17;
       border-radius: 18px;
       pointer-events: none;
     }
 
-    .panel-top-box { top: calc(4.5% + env(safe-area-inset-top, 0px)); height: 15.5%; z-index: 2; }
-    .panel-mid-box { top: 22.5%; height: 25.5%; z-index: 2; }
+    .panel-top-box {
+      top: calc(4.5% + env(safe-area-inset-top, 0px));
+      height: 15.5%;
+      z-index: 2;
+    }
+
+    .panel-mid-box {
+      top: 22.5%;
+      height: 25.5%;
+      z-index: 2;
+    }
 
     .panel-bottom-box {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
+      width: 100%;
       height: calc(11.5% + env(safe-area-inset-bottom, 0px));
+      min-height: 54px;
       background: #0b0f17;
       border-radius: 22px 22px 0 0;
       z-index: 12;
@@ -1186,8 +1207,6 @@
     }
 
     function limparListenersAudio() {
-      audio.oncanplay = null;
-      audio.onloadeddata = null;
       audio.onerror = null;
       audio.onended = null;
       if (jingleTimeoutId) {
@@ -1196,12 +1215,11 @@
       }
     }
 
-    function tocarFaixaDaGrade(tentativasPuladas = 0) {
+    function tocarFaixaDaGrade(tentativasPuladas = 0, notificarBloqueio = false) {
       limparListenersAudio();
       if (!isRadioPlaying || !gradeDaRadio.length) return;
 
       if (tentativasPuladas >= gradeDaRadio.length) {
-        showToast("Áudio bloqueado ou indisponível no emulador");
         return;
       }
 
@@ -1217,7 +1235,7 @@
         jingleTimeoutId = setTimeout(() => {
           if (!isRadioPlaying) return;
           indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-          tocarFaixaDaGrade(tentativasPuladas + 1);
+          tocarFaixaDaGrade(tentativasPuladas + 1, false);
         }, 3500);
         return;
       }
@@ -1225,41 +1243,32 @@
       const srcUrl = item.url.startsWith("http")
         ? item.url
         : `${RADIO_BASE_URL}${encodeURI(item.url.replace(/^\/+/, ""))}`;
-      let iniciado = false;
 
       audio.muted = false;
       audio.volume = Math.max(0.1, Number(volumeSlider.value) || 1);
 
-      const tentarIniciar = () => {
-        if (iniciado || !isRadioPlaying) return;
-        iniciado = true;
-        audio.muted = false;
-        const prom = audio.play();
-        if (prom && typeof prom.catch === "function") {
-          prom.catch((err) => {
-            if (!isRadioPlaying) return;
-            const nomeErro = err && err.name ? err.name : "erro";
-            showToast(`Play bloqueado (${nomeErro}) • Toque novamente`);
-          });
-        }
-      };
-
-      audio.oncanplay = tentarIniciar;
-      audio.onloadeddata = tentarIniciar;
       audio.onerror = () => {
         if (!isRadioPlaying) return;
         indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-        tocarFaixaDaGrade(tentativasPuladas + 1);
+        tocarFaixaDaGrade(tentativasPuladas + 1, false);
       };
       audio.onended = () => {
         if (!isRadioPlaying) return;
         indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-        tocarFaixaDaGrade(0);
+        tocarFaixaDaGrade(0, false);
       };
 
       audio.src = srcUrl;
       audio.load();
-      tentarIniciar();
+      const prom = audio.play();
+      if (prom && typeof prom.catch === "function") {
+        prom.catch((err) => {
+          if (!isRadioPlaying) return;
+          if (notificarBloqueio && err && err.name === "NotAllowedError") {
+            showToast("Toque novamente para liberar o áudio");
+          }
+        });
+      }
     }
 
     async function playRadioOnline() {
@@ -1273,13 +1282,13 @@
       } catch {
         isRadioPlaying = false;
         updateRadioUI();
-        showToast("Falha ao ler radio-ranzinza (verifique internet/Pages)");
+        showToast("Falha ao ler radio-ranzinza");
         return;
       }
 
       isRadioPlaying = true;
       await solicitarWakeLock();
-      tocarFaixaDaGrade(0);
+      tocarFaixaDaGrade(0, true);
       showToast(`Faixa: ${faixaAtualNome}`);
     }
 
