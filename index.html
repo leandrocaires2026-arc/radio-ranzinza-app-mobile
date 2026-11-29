@@ -12,257 +12,164 @@
     }
 
     body {
-      background: #07090c;
-      color: #ffffff;
-      font-family: Arial, Helvetica, sans-serif;
+      background: #05070a;
       display: flex;
       justify-content: center;
+      align-items: center;
       min-height: 100vh;
-      padding: 16px;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    .app-screen {
+    /* Proporção mobile fiel ao ConstraintLayout do activity_main.xml */
+    .stage {
       position: relative;
       width: 100%;
-      max-width: 420px;
-      min-height: 780px;
-      border-radius: 28px;
+      max-width: 412px;
+      aspect-ratio: 9 / 19.5;
       overflow: hidden;
       background: #0b0f14;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px;
     }
 
-    .bg-layer {
+    /* Camadas full-screen (match_parent x match_parent + fitXY) */
+    .layer {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      opacity: 0.35;
+      object-fit: fill;
       pointer-events: none;
-      z-index: 0;
     }
 
-    .content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      flex: 1;
+    /* Capa do Robô (@+id/imgRobo): 150dp x 150dp centralizado + centerCrop */
+    .img-robo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+      z-index: 4;
+      pointer-events: none;
     }
 
-    .card {
-      background: rgba(14, 21, 29, 0.92);
-      border: 1px solid rgba(0, 229, 255, 0.14);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .header-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-    }
-
-    .header-box img {
-      max-width: 260px;
-      height: auto;
-    }
-
-    .sub-studio {
-      font-size: 13px;
-      color: #b8c4d0;
-      letter-spacing: 0.4px;
-    }
-
-    .now-playing-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .now-playing-box img.label-img,
-    .now-playing-box img.status-img {
-      max-width: 240px;
-      height: auto;
-    }
-
-    .wave-btn {
-      margin-top: 6px;
+    /* Botão/onda sonora para tocar ou pausar a rádio */
+    .wave-zone {
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 66%;
+      height: 7%;
       background: rgba(0, 229, 255, 0.08);
       border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 14px;
-      padding: 12px;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .wave-btn img {
-      width: 100%;
-      max-height: 68px;
-      object-fit: contain;
-      display: block;
-    }
-
-    .status-text {
+      border-radius: 999px;
+      color: #e6f7ff;
       font-size: 12px;
-      color: #00e5ff;
-      margin-top: 8px;
-      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 20;
     }
 
-    .playlist-section {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .playlist-title-img {
-      max-width: 120px;
-      height: auto;
-    }
-
-    .playlist-card {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      min-height: 220px;
-      background: #1a120d;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
-    }
-
-    .badge-mic {
-      position: relative;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .badge-mic img {
+    .toast-status {
       position: absolute;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      top: 74%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: #00e5ff;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 22;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
-    .playlist-caption {
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.25;
-      max-width: 240px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-    }
-
-    .bottom-nav {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      background: rgba(12, 17, 24, 0.96);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 10px 6px;
-      margin-top: 16px;
-    }
-
-    .nav-item {
+    /* Áreas de toque dos 4 botões inferiores */
+    .nav-hitbox {
+      position: absolute;
+      bottom: 1.5%;
+      height: 9%;
+      width: 22%;
       background: transparent;
       border: none;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
+      z-index: 25;
     }
 
-    .nav-item img {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-    }
+    #btnHome { left: 4%; }
+    #btnSintonizar { left: 27%; }
+    #btnBiblioteca { left: 51%; }
+    #btnPerfil { left: 74%; }
   </style>
 </head>
 <body>
-  <div class="app-screen">
-    <img class="bg-layer" src="./assets/fundo.svg" alt="Fundo Rádio Ranzinza" />
+  <div class="stage">
+    <!-- Fundo (@drawable/fundo) -->
+    <img class="layer auto-asset" data-name="fundo" alt="Fundo" style="z-index: 1;" />
 
-    <main class="content">
-      <section class="card header-box">
-        <img src="./assets/radio_ranzinza.svg" alt="Rádio Ranzinza" />
-        <div class="sub-studio">432Hz Studio</div>
-      </section>
+    <!-- Camada Superior (@drawable/aba_sobrefundo_superior) -->
+    <img class="layer auto-asset" data-name="aba_sobrefundo_superior" alt="Camada superior" style="z-index: 2;" />
 
-      <section class="card now-playing-box">
-        <img class="label-img" src="./assets/now_playing.svg" alt="Now Playing" />
-        <img class="status-img" src="./assets/emissao_em_sequencia.svg" alt="Emissão oficial em sequência" />
-        <button class="wave-btn" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio">
-          <img src="./assets/onda_sonora.svg" alt="Onda sonora" />
-        </button>
-        <div class="status-text" id="playerStatus">Toque na onda para reproduzir</div>
-        <audio id="radioAudio" preload="none"></audio>
-      </section>
+    <!-- Camada Média (@drawable/aba_sobrefundo_medio) -->
+    <img class="layer auto-asset" data-name="aba_sobrefundo_medio" alt="Camada média" style="z-index: 3;" />
 
-      <section class="playlist-section">
-        <img class="playlist-title-img" src="./assets/playlist.svg" alt="Playlist" />
-        <div class="playlist-card">
-          <div class="badge-mic">
-            <img src="./assets/fundo_mic_dois.svg" alt="" />
-            <img src="./assets/mic_dois.svg" alt="Microfone" />
-          </div>
-          <div class="playlist-caption">Masterização de alta fidelidade</div>
-        </div>
-      </section>
-    </main>
+    <!-- Capa do Robô (@drawable/imagemrobo): 150x150 centralizado -->
+    <img class="img-robo auto-asset" data-name="imagemrobo" alt="Capa do Robô" />
 
-    <nav class="bottom-nav" aria-label="Navegação principal">
-      <button class="nav-item" type="button" title="Início">
-        <img src="./assets/icone_home.svg" alt="Início" />
-      </button>
-      <button class="nav-item" type="button" title="Sintonizar">
-        <img src="./assets/icone_sintonizar.svg" alt="Sintonizar" />
-      </button>
-      <button class="nav-item" type="button" title="Biblioteca">
-        <img src="./assets/icone_biblioteca.svg" alt="Biblioteca" />
-      </button>
-      <button class="nav-item" type="button" title="Perfil">
-        <img src="./assets/icone_perfil.svg" alt="Perfil" />
-      </button>
-    </nav>
+    <!-- Camada Inferior (@drawable/aba_sobrefundo_inferior) -->
+    <img class="layer auto-asset" data-name="aba_sobrefundo_inferior" alt="Camada inferior" style="z-index: 5;" />
+
+    <!-- Controle de reprodução -->
+    <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio">
+      RÁDIO RANZINZA — PLAY / PAUSE
+    </button>
+    <div class="toast-status" id="playerStatus">Layout sincronizado com activity_main.xml</div>
+
+    <!-- Áreas clicáveis da navegação inferior -->
+    <button class="nav-hitbox" id="btnHome" type="button" aria-label="Início"></button>
+    <button class="nav-hitbox" id="btnSintonizar" type="button" aria-label="Sintonizar"></button>
+    <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
+    <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
+
+    <audio id="radioAudio" preload="none"></audio>
   </div>
 
   <script>
-    const STREAM_URL = ""; // Coloque aqui o link do áudio/stream da sua rádio já estabelecida
+    const exts = ["png", "jpg", "jpeg", "webp", "svg"];
+
+    document.querySelectorAll("img.auto-asset").forEach((img) => {
+      const baseName = img.dataset.name;
+      let idx = 0;
+      img.src = `./assets/${baseName}.${exts[idx]}`;
+      img.addEventListener("error", () => {
+        idx += 1;
+        if (idx < exts.length) {
+          img.src = `./assets/${baseName}.${exts[idx]}`;
+        } else {
+          img.style.display = "none";
+        }
+      });
+    });
+
+    const STREAM_URL = "";
     const audio = document.getElementById("radioAudio");
     const btn = document.getElementById("toggleAudioBtn");
     const statusEl = document.getElementById("playerStatus");
 
     btn.addEventListener("click", async () => {
       if (!STREAM_URL) {
-        statusEl.textContent = "Layout pronto — adicione a URL do stream no código";
+        statusEl.textContent = "Camadas prontas — falta só o link do stream";
         return;
       }
-
-      if (audio.src !== STREAM_URL) {
-        audio.src = STREAM_URL;
-      }
-
+      if (audio.src !== STREAM_URL) audio.src = STREAM_URL;
       if (audio.paused) {
         try {
           await audio.play();
-          statusEl.textContent = "Reproduzindo emissão oficial...";
-        } catch (err) {
-          statusEl.textContent = "Não foi possível iniciar o áudio agora";
+          statusEl.textContent = "Emissão oficial no ar";
+        } catch {
+          statusEl.textContent = "Erro ao iniciar áudio";
         }
       } else {
         audio.pause();
