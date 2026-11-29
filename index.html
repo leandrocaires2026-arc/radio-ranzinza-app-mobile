@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f17" />
   <title>Rádio Ranzinza — 432Hz Studio</title>
   <link rel="manifest" href="./manifest.json" />
@@ -19,12 +19,13 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       background: #05070a;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: stretch;
       width: 100%;
+      height: 100%;
       min-height: 100dvh;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
@@ -33,12 +34,26 @@
 
     .stage {
       position: relative;
-      width: min(100vw, calc(100dvh * 9 / 19.5));
-      height: min(100dvh, calc(100vw * 19.5 / 9));
+      width: 100%;
+      height: 100dvh;
+      min-height: 100%;
       overflow: hidden;
       background: #141619;
-      border-radius: clamp(14px, 4vw, 30px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    @media (min-width: 600px) {
+      html, body {
+        align-items: center;
+      }
+
+      .stage {
+        width: min(430px, 100vw);
+        height: min(920px, 100dvh);
+        border-radius: 26px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      }
     }
 
     .tab-view {
@@ -66,11 +81,11 @@
       left: 5.5%;
       right: 5.5%;
       background: #0b0f17;
-      border-radius: 5.5%;
+      border-radius: 18px;
       pointer-events: none;
     }
 
-    .panel-top-box { top: 4.5%; height: 15.5%; z-index: 2; }
+    .panel-top-box { top: calc(4.5% + env(safe-area-inset-top, 0px)); height: 15.5%; z-index: 2; }
     .panel-mid-box { top: 22.5%; height: 25.5%; z-index: 2; }
 
     .panel-bottom-box {
@@ -78,7 +93,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 11.5%;
+      height: calc(11.5% + env(safe-area-inset-bottom, 0px));
       background: #0b0f17;
       border-radius: 22px 22px 0 0;
       z-index: 12;
@@ -93,7 +108,7 @@
       width: 89%;
       height: 33.5%;
       object-fit: cover;
-      border-radius: 5.5%;
+      border-radius: 18px;
       background: #2b1810;
       z-index: 5;
       pointer-events: none;
@@ -105,7 +120,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 68%;
-      height: auto;
+      max-height: 9%;
       object-fit: contain;
       z-index: 9;
       pointer-events: none;
@@ -131,10 +146,10 @@
     /* ================= LAYOUT DAS ABAS INTERNAS ================= */
     .subpage-wrap {
       position: absolute;
-      top: 4%;
-      left: 5%;
-      right: 5%;
-      bottom: 12.8%;
+      top: calc(4% + env(safe-area-inset-top, 0px));
+      left: max(4%, env(safe-area-inset-left, 0px));
+      right: max(4%, env(safe-area-inset-right, 0px));
+      bottom: calc(12.8% + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -176,12 +191,14 @@
       font-size: clamp(13px, 2dvh, 16px);
       font-weight: bold;
       letter-spacing: 0.4px;
+      overflow-wrap: anywhere;
     }
 
     .mini-header-sub {
       font-size: clamp(10px, 1.5dvh, 11.5px);
       color: #cfd8dc;
       margin-top: 1px;
+      overflow-wrap: anywhere;
     }
 
     .cyan-label {
@@ -298,6 +315,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .live-pinned {
@@ -312,6 +330,11 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    .live-pinned span {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .host-mini-btn {
@@ -359,6 +382,7 @@
       padding: 6px 8px;
       font-size: 10.5px;
       line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
     .live-msg.host-msg {
@@ -378,6 +402,7 @@
       font-weight: bold;
       color: #00e5ff;
       font-size: 10px;
+      overflow-wrap: anywhere;
     }
 
     .live-tag {
@@ -387,6 +412,7 @@
       border-radius: 999px;
       background: rgba(0, 229, 255, 0.18);
       color: #ffffff;
+      flex-shrink: 0;
     }
 
     .live-reactions-bar {
@@ -427,6 +453,7 @@
 
     .live-input {
       width: 100%;
+      min-width: 0;
       background: #06090f;
       color: #ffffff;
       border: 1px solid rgba(0, 229, 255, 0.3);
@@ -492,6 +519,7 @@
       flex-direction: column;
       overflow: hidden;
       flex: 1;
+      min-width: 0;
     }
 
     .track-title {
@@ -602,14 +630,15 @@
       font-size: 11.5px;
       color: #ffffff;
       font-weight: bold;
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .toast-status {
       position: absolute;
-      bottom: 13%;
+      bottom: calc(13% + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
+      max-width: 90%;
       font-size: 10px;
       color: #00e5ff;
       background: rgba(5, 7, 10, 0.92);
@@ -618,6 +647,8 @@
       border-radius: 999px;
       z-index: 30;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -632,8 +663,10 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
       height: 11.5%;
+      min-height: 54px;
+      max-height: 92px;
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -667,8 +700,10 @@
 
     .nav-hitbox {
       position: absolute;
-      bottom: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
       height: 11.5%;
+      min-height: 54px;
+      max-height: 92px;
       width: 25%;
       background: transparent;
       border: none;
@@ -807,7 +842,7 @@
           <div class="card profile-hero">
             <img class="profile-avatar auto-asset" data-name="imagem_robo" alt="Avatar Ranzinza" />
             <div>
-              <div style="font-weight:bold; font-size:14.5px;">Leandro Caires Lopes</div>
+              <div style="font-weight:bold; font-size:14.5px; overflow-wrap:anywhere;">Leandro Caires Lopes</div>
               <div style="font-size:11px; color:#00e5ff; margin-top:2px;">RANZINZA • PIconceito</div>
               <div style="font-size:10.5px; color:#90a4ae; margin-top:2px;">Dourados — Mato Grosso do Sul</div>
             </div>
