@@ -19,10 +19,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      background: #05070a;
+    body {
+      background: #0b0f17;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
-      height: 100%;
       min-height: 100dvh;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
@@ -31,13 +33,12 @@
 
     .stage {
       position: relative;
-      width: 100%;
-      height: 100dvh;
-      min-height: 100%;
+      width: min(100vw, calc(100dvh * 9 / 19.5));
+      height: min(100dvh, calc(100vw * 19.5 / 9));
       overflow: hidden;
-      background: #141619;
-      border-radius: 0;
-      box-shadow: none;
+      background: #0b0f17;
+      border-radius: clamp(14px, 4vw, 30px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
     }
 
     .tab-view {
@@ -60,6 +61,15 @@
       pointer-events: none;
     }
 
+    .layer.fundo-ajustado {
+      width: 100%;
+      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      background: #0b0f17;
+    }
+
     .panel-box {
       position: absolute;
       left: 5.5%;
@@ -77,7 +87,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: calc(11.5% + env(safe-area-inset-bottom, 0px));
+      height: 11.5%;
       background: #0b0f17;
       border-radius: 22px 22px 0 0;
       z-index: 12;
@@ -130,10 +140,10 @@
     /* ================= LAYOUT DAS ABAS INTERNAS ================= */
     .subpage-wrap {
       position: absolute;
-      top: calc(4% + env(safe-area-inset-top, 0px));
+      top: 4%;
       left: 5%;
       right: 5%;
-      bottom: calc(12.8% + env(safe-area-inset-bottom, 0px));
+      bottom: 12.8%;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -606,7 +616,7 @@
 
     .toast-status {
       position: absolute;
-      bottom: calc(13% + env(safe-area-inset-bottom, 0px));
+      bottom: 13%;
       left: 50%;
       transform: translateX(-50%);
       font-size: 10px;
@@ -631,7 +641,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: env(safe-area-inset-bottom, 0px);
+      bottom: 0;
       height: 11.5%;
       display: flex;
       align-items: center;
@@ -666,7 +676,7 @@
 
     .nav-hitbox {
       position: absolute;
-      bottom: env(safe-area-inset-bottom, 0px);
+      bottom: 0;
       height: 11.5%;
       width: 25%;
       background: transparent;
@@ -683,7 +693,7 @@
 </head>
 <body>
   <div class="stage">
-    <img class="layer auto-asset" data-name="fundo" alt="" style="z-index: 1;" />
+    <img class="layer fundo-ajustado auto-asset" data-name="fundo" alt="" style="z-index: 1;" />
 
     <!-- ==================== ABA 1: INÍCIO ==================== -->
     <section class="tab-view active" id="tab-home">
@@ -867,7 +877,7 @@
       <div class="nav-icon-slot" data-tab-icon="biblioteca">
         <img class="auto-asset" data-name="icone_biblioteca" alt="Biblioteca" />
       </div>
-      <div class="nav-icon-slot" data-tab-icon="perfil">
+      <div class="nav-icon-slot" data-link="perfil" data-tab-icon="perfil">
         <svg viewBox="0 0 24 24" fill="#ffffff">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
         </svg>
