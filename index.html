@@ -76,12 +76,12 @@
       --base-h: 915;
       --fit-scale: 1;
       position: absolute;
-      top: 50%;
+      top: 0;
       left: 50%;
       width: calc(var(--base-w) * 1px);
       height: calc(var(--base-h) * 1px);
-      transform: translate(-50%, -50%) scale(var(--fit-scale));
-      transform-origin: center center;
+      transform: translateX(-50%) scale(var(--fit-scale));
+      transform-origin: top center;
     }
 
     .layer {
@@ -95,22 +95,22 @@
 
     .panel-box {
       position: absolute;
-      left: 23px;
-      width: 366px;
+      left: 20px;
+      width: 372px;
       background: #0b0f17;
       border-radius: 18px;
       pointer-events: none;
     }
 
     .panel-top-box {
-      top: 41px;
-      height: 142px;
+      top: 38px;
+      height: 148px;
       z-index: 2;
     }
 
     .panel-mid-box {
-      top: 206px;
-      height: 233px;
+      top: 204px;
+      height: 238px;
       z-index: 2;
     }
 
@@ -129,10 +129,10 @@
 
     .img-robo {
       position: absolute;
-      left: 23px;
-      top: 480px;
-      width: 366px;
-      height: 306px;
+      left: 20px;
+      top: 482px;
+      width: 372px;
+      height: 308px;
       object-fit: cover;
       border-radius: 18px;
       background: #2b1810;
@@ -140,7 +140,7 @@
       pointer-events: none;
     }
 
-    /* Camadas de escrita e ícones com posição e escala relativas fixas no display-canvas */
+    /* Camadas de escrita e ícones com escala ampliada e posição relativa constante */
     .hud-layer {
       position: absolute;
       object-fit: contain;
@@ -148,101 +148,113 @@
     }
 
     .hud-mic-um {
-      top: 54px;
-      left: 32px;
-      width: 70px;
-      height: 114px;
+      top: 48px;
+      left: 28px;
+      width: 82px;
+      height: 128px;
       z-index: 7;
     }
 
     .hud-radio-ranzinza {
-      top: 58px;
+      top: 52px;
       left: 112px;
-      width: 264px;
-      height: 54px;
+      width: 278px;
+      height: 64px;
       object-position: left center;
+      transform: scale(1.25);
+      transform-origin: left center;
       z-index: 7;
     }
 
     .hud-432hz {
       top: 114px;
       left: 112px;
-      width: 248px;
-      height: 52px;
+      width: 266px;
+      height: 60px;
       object-position: left center;
+      transform: scale(1.25);
+      transform-origin: left center;
       z-index: 7;
     }
 
     .hud-now-playing {
-      top: 220px;
-      left: 34px;
-      width: 220px;
-      height: 46px;
+      top: 216px;
+      left: 30px;
+      width: 245px;
+      height: 54px;
       object-position: left center;
+      transform: scale(1.25);
+      transform-origin: left center;
       z-index: 8;
     }
 
     .hud-emissao {
-      top: 270px;
-      left: 34px;
-      width: 338px;
-      height: 62px;
+      top: 268px;
+      left: 30px;
+      width: 352px;
+      height: 70px;
       object-position: left center;
+      transform: scale(1.18);
+      transform-origin: left center;
       z-index: 8;
     }
 
     .onda-sonora {
       position: absolute;
-      top: 344px;
-      left: 52px;
-      width: 308px;
-      height: 82px;
+      top: 346px;
+      left: 48px;
+      width: 316px;
+      height: 84px;
       object-fit: contain;
       z-index: 9;
       pointer-events: none;
     }
 
     .hud-playlist {
-      top: 444px;
-      left: 25px;
-      width: 170px;
-      height: 32px;
+      top: 445px;
+      left: 22px;
+      width: 195px;
+      height: 36px;
       object-position: left center;
+      transform: scale(1.2);
+      transform-origin: left center;
       z-index: 10;
     }
 
     .hud-fundo-mic-dois {
       top: 498px;
-      left: 34px;
-      width: 70px;
-      height: 94px;
+      left: 32px;
+      width: 76px;
+      height: 98px;
       border-radius: 14px;
       z-index: 11;
     }
 
     .hud-mic-dois {
       top: 508px;
-      left: 41px;
-      width: 56px;
-      height: 74px;
+      left: 40px;
+      width: 60px;
+      height: 78px;
       z-index: 12;
     }
 
     .hud-masterizacao {
-      top: 682px;
-      left: 34px;
-      width: 344px;
-      height: 92px;
+      top: 678px;
+      left: 30px;
+      width: 352px;
+      height: 104px;
       object-position: left bottom;
+      transform: scale(1.22);
+      transform-origin: left bottom;
       z-index: 13;
     }
 
     .wave-zone {
       position: absolute;
-      left: 52px;
-      top: 342px;
-      width: 308px;
-      height: 86px;
+      left: 48px;
+      top: 344px;
+      width: 316px;
+      height: 88px;
       background: transparent;
       border: none;
       border-radius: 999px;
@@ -1056,9 +1068,11 @@
       const baseH = 915;
       const availW = Math.max(240, rect.width);
       const availH = Math.max(420, rect.height - (rect.height * 0.115));
-      const scale = Math.min(availW / baseW, availH / baseH);
+      const scaleW = availW / baseW;
+      const scaleH = availH / baseH;
+      const scale = scaleH < scaleW ? Math.min(scaleW, scaleH * 1.12) : scaleW;
       homeDisplayCanvas.style.setProperty("--fit-scale", scale.toFixed(4));
-      homeDisplayCanvas.style.top = `${Math.max(0, (rect.height - (rect.height * 0.115)) * 0.5)}px`;
+      homeDisplayCanvas.style.top = "0px";
     }
 
     window.addEventListener("resize", atualizarEscalaDisplayRelativa);
