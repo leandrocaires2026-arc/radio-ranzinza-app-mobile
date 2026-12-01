@@ -2,15 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0f17" />
   <title>Rádio Ranzinza — 432Hz Studio</title>
   <link rel="manifest" href="./manifest.json" />
-
-  <!-- SDK do Firebase (App + Firestore) -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-
   <style>
     * {
       box-sizing: border-box;
@@ -20,27 +15,28 @@
     }
 
     body {
-      background: #0b0f17;
+      background: #05070a;
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 100%;
       min-height: 100dvh;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
     }
 
+    /* Palco mobile proporcional adaptável a qualquer tela */
     .stage {
       position: relative;
-      width: min(100vw, calc(100dvh * 9 / 19.5));
-      height: min(100dvh, calc(100vw * 19.5 / 9));
+      height: min(96dvh, calc(100vw * 19.5 / 9));
+      aspect-ratio: 9 / 19.5;
       overflow: hidden;
-      background: #0b0f17;
-      border-radius: clamp(14px, 4vw, 30px);
+      background: #141619;
+      border-radius: clamp(16px, 5vw, 32px);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
     }
 
+    /* Controle de exibição das 4 abas */
     .tab-view {
       position: absolute;
       inset: 0;
@@ -128,65 +124,55 @@
       background: rgba(0, 229, 255, 0.14);
     }
 
-    /* ================= LAYOUT DAS ABAS INTERNAS ================= */
+    /* ================= LAYOUT DAS ABAS 2, 3 E 4 ================= */
     .subpage-wrap {
       position: absolute;
-      top: 4%;
-      left: 5%;
-      right: 5%;
-      bottom: 12.8%;
+      top: 4.5%;
+      left: 5.5%;
+      right: 5.5%;
+      bottom: 13%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 2.6%;
       z-index: 5;
-      min-height: 0;
     }
 
     .card {
       background: #0b0f17;
-      border-radius: 18px;
-      padding: 10px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 4.5% 5.5%;
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .mini-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      flex-shrink: 0;
-    }
-
-    .mini-header-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
+      gap: 4%;
+      padding: 4% 5.5%;
     }
 
     .mini-header svg {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       flex-shrink: 0;
     }
 
     .mini-header-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(13px, 2dvh, 16px);
+      font-size: clamp(14px, 2.3dvh, 18px);
       font-weight: bold;
       letter-spacing: 0.4px;
     }
 
     .mini-header-sub {
-      font-size: clamp(10px, 1.5dvh, 11.5px);
+      font-size: clamp(11px, 1.7dvh, 13px);
       color: #cfd8dc;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .cyan-label {
       color: #00e5ff;
-      font-size: clamp(10px, 1.45dvh, 11.5px);
+      font-size: clamp(10px, 1.5dvh, 12px);
       font-weight: bold;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -194,80 +180,78 @@
 
     .section-title {
       color: #00e5ff;
-      font-size: clamp(12px, 1.8dvh, 14px);
+      font-size: clamp(13px, 2dvh, 16px);
       font-weight: bold;
-      flex-shrink: 0;
+      margin-bottom: 1.5%;
     }
 
-    /* Aba 2 — Sala do Ouvinte */
+    /* Aba 2 — Sintonizar */
     .tuner-card {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding: 10px 12px;
-      flex-shrink: 0;
-    }
-
-    .tuner-top-row {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .tuner-track-box {
-      min-width: 0;
-      flex: 1;
+      text-align: center;
+      gap: 10px;
+      padding: 6% 5%;
     }
 
     .freq-badge {
-      display: inline-block;
       background: rgba(0, 229, 255, 0.1);
       border: 1px solid rgba(0, 229, 255, 0.35);
       color: #00e5ff;
-      padding: 2px 8px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 9px;
+      font-size: clamp(11px, 1.6dvh, 12px);
       font-weight: bold;
-      margin-bottom: 3px;
     }
 
     .now-track-name {
-      font-size: clamp(12.5px, 1.9dvh, 15px);
+      font-size: clamp(14px, 2.1dvh, 17px);
       font-weight: bold;
       color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      min-height: 1.4em;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .ctrl-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #141923;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
     .ctrl-btn.play-main {
-      padding: 0 14px;
-      height: 36px;
-      border-radius: 999px;
+      width: 54px;
+      height: 54px;
       background: #00e5ff;
       color: #05070a;
       border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: bold;
-      flex-shrink: 0;
     }
 
-    .ctrl-btn.play-main:active {
-      transform: scale(0.96);
+    .ctrl-btn:active {
+      transform: scale(0.94);
     }
 
     .volume-row {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 10.5px;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 11px;
       color: #90a4ae;
     }
 
@@ -277,225 +261,84 @@
       cursor: pointer;
     }
 
-    .room-chat-box {
-      flex: 1;
-      min-height: 0;
+    .channel-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      background: #0b0f17;
-      border-radius: 18px;
-      padding: 9px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .live-pill {
-      background: rgba(0, 229, 255, 0.14);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      color: #00e5ff;
-      font-size: 9.5px;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .live-pinned {
-      background: rgba(0, 229, 255, 0.08);
-      border: 1px solid rgba(0, 229, 255, 0.28);
-      border-radius: 12px;
-      padding: 6px 8px;
-      font-size: 10px;
-      color: #e0f7fa;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .host-mini-btn {
-      background: #141b26;
-      color: #00e5ff;
-      border: 1px solid rgba(0, 229, 255, 0.35);
-      border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 9px;
-      font-weight: bold;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .live-feed {
+      gap: 8px;
       flex: 1;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: rgba(5, 8, 14, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 8px;
-      min-height: 0;
     }
 
-    .live-feed::-webkit-scrollbar,
-    .playlist-scroll::-webkit-scrollbar,
-    .profile-scroll::-webkit-scrollbar {
-      width: 3px;
-    }
-
-    .live-feed::-webkit-scrollbar-thumb,
-    .playlist-scroll::-webkit-scrollbar-thumb,
-    .profile-scroll::-webkit-scrollbar-thumb {
-      background: rgba(0, 229, 255, 0.35);
-      border-radius: 99px;
-    }
-
-    .live-msg {
-      background: rgba(20, 27, 38, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 11px;
-      padding: 6px 8px;
-      font-size: 10.5px;
-      line-height: 1.35;
-    }
-
-    .live-msg.host-msg {
-      border-color: rgba(0, 229, 255, 0.55);
-      background: rgba(0, 229, 255, 0.11);
-    }
-
-    .live-msg-top {
+    .channel-item {
+      background: #0b0f17;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
-    }
-
-    .live-author {
-      font-weight: bold;
-      color: #00e5ff;
-      font-size: 10px;
-    }
-
-    .live-tag {
-      font-size: 8.5px;
-      font-weight: bold;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(0, 229, 255, 0.18);
-      color: #ffffff;
-    }
-
-    .live-reactions-bar {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      flex-shrink: 0;
-    }
-
-    .react-chip {
-      background: #141923;
-      color: #ffffff;
-      border: 1px solid rgba(0, 229, 255, 0.28);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 9.5px;
-      font-weight: bold;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .react-chip:active {
-      background: rgba(0, 229, 255, 0.2);
-    }
-
-    .live-inputs-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .live-send-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .live-input {
-      width: 100%;
-      background: #06090f;
-      color: #ffffff;
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 10.5px;
-      outline: none;
-    }
-
-    .live-input:focus {
+    .channel-item.selected {
       border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.08);
     }
 
-    .live-send-btn {
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
       background: #00e5ff;
-      color: #05070a;
-      border: none;
-      border-radius: 10px;
-      padding: 0 12px;
-      font-size: 10.5px;
-      font-weight: bold;
-      cursor: pointer;
-      flex-shrink: 0;
+      box-shadow: 0 0 8px #00e5ff;
     }
 
-    /* Aba 3 — Biblioteca (Informativa) */
+    /* Aba 3 — Biblioteca / Playlist */
     .playlist-scroll {
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       padding-right: 2px;
-      min-height: 0;
+    }
+
+    .playlist-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .playlist-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 229, 255, 0.35);
+      border-radius: 99px;
     }
 
     .track-item {
       background: #0b0f17;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 9px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
       color: #ffffff;
     }
 
-    .track-order {
-      font-size: 10.5px;
-      font-weight: bold;
-      color: #00e5ff;
-      background: rgba(0, 229, 255, 0.12);
-      border-radius: 9px;
-      padding: 5px 7px;
-      flex-shrink: 0;
-      min-width: 32px;
-      text-align: center;
+    .track-item.playing {
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.1);
     }
 
     .track-info {
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      flex: 1;
     }
 
     .track-title {
-      font-size: clamp(11.5px, 1.7dvh, 13px);
+      font-size: clamp(12px, 1.7dvh, 13.5px);
       font-weight: bold;
       white-space: nowrap;
       overflow: hidden;
@@ -504,48 +347,34 @@
 
     .track-sub {
       font-size: 10.5px;
-      color: #b0bec5;
+      color: #90a4ae;
       margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .track-badge {
-      font-size: 9px;
+      font-size: 10px;
       font-weight: bold;
       color: #00e5ff;
-      background: rgba(0, 229, 255, 0.1);
-      padding: 4px 7px;
+      background: rgba(0, 229, 255, 0.12);
+      padding: 4px 8px;
       border-radius: 999px;
       flex-shrink: 0;
     }
 
-    /* Aba 4 — Perfil */
-    .profile-scroll {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 0;
-      padding-right: 2px;
-    }
-
+    /* Aba 4 — Perfil / Estúdio */
     .profile-hero {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .profile-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       object-fit: cover;
       border: 1.5px solid #00e5ff;
       background: #2b1810;
-      flex-shrink: 0;
     }
 
     .stat-grid {
@@ -556,63 +385,56 @@
 
     .stat-box {
       background: #0b0f17;
-      border-radius: 15px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .stat-num {
-      font-size: clamp(14px, 2dvh, 16.5px);
+      font-size: clamp(15px, 2.2dvh, 18px);
       font-weight: bold;
       color: #00e5ff;
     }
 
     .stat-desc {
-      font-size: 10.5px;
+      font-size: 11px;
       color: #b0bec5;
       margin-top: 2px;
     }
 
-    .info-list {
+    .setting-row {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 6px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 4px 0;
     }
 
-    .info-row {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 7px 9px;
-      border-radius: 11px;
-      background: rgba(5, 8, 14, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .info-key {
-      font-size: 9.5px;
-      color: #90a4ae;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .info-val {
-      font-size: 11.5px;
-      color: #ffffff;
+    .toggle-pill {
+      background: #00e5ff;
+      color: #05070a;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
       font-weight: bold;
-      word-break: break-word;
+      cursor: pointer;
     }
 
+    .toggle-pill.off {
+      background: #263238;
+      color: #cfd8dc;
+    }
+
+    /* Toast global */
     .toast-status {
       position: absolute;
       bottom: 13%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 10px;
+      font-size: 10.5px;
       color: #00e5ff;
-      background: rgba(5, 7, 10, 0.92);
+      background: rgba(5, 7, 10, 0.88);
       border: 1px solid rgba(0, 229, 255, 0.35);
       padding: 4px 12px;
       border-radius: 999px;
@@ -627,7 +449,7 @@
       opacity: 1;
     }
 
-    /* ================= BARRA DE NAVEGAÇÃO INFERIOR (4 ABAS) ================= */
+    /* ================= BARRA DE NAVEGAÇÃO INFERIOR (FIXA) ================= */
     .bottom-bar-icons {
       position: absolute;
       left: 0;
@@ -637,13 +459,13 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding: 0 3%;
+      padding: 0 4%;
       z-index: 15;
       pointer-events: none;
     }
 
     .nav-icon-slot {
-      height: 42%;
+      height: 44%;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -669,21 +491,24 @@
       position: absolute;
       bottom: 0;
       height: 11.5%;
-      width: 25%;
+      width: 24%;
       background: transparent;
       border: none;
       cursor: pointer;
       z-index: 25;
     }
 
-    #btnHome { left: 0%; }
-    #btnSalaOuvinte { left: 25%; }
-    #btnBiblioteca { left: 50%; }
+    #btnHome { left: 1%; }
+    #btnSintonizar { left: 25.5%; }
+    #btnBiblioteca { left: 50.5%; }
     #btnPerfil { left: 75%; }
   </style>
 </head>
 <body>
   <div class="stage">
+    <!-- Fundo base compartilhado -->
+    <img class="layer auto-asset" data-name="fundo" alt="" style="z-index: 1;" />
+
     <!-- ==================== ABA 1: INÍCIO ==================== -->
     <section class="tab-view active" id="tab-home">
       <div class="panel-box panel-top-box"></div>
@@ -708,33 +533,29 @@
       <img class="layer auto-asset" data-name="mic_dois" alt="" style="z-index: 12;" />
       <img class="layer auto-asset" data-name="masterizacao_de_alta_fidelidade" alt="" style="z-index: 13;" />
 
-      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Sintonizar ou pausar rádio online"></button>
+      <button class="wave-zone" id="toggleAudioBtn" type="button" aria-label="Tocar ou pausar rádio"></button>
     </section>
 
-    <!-- ==================== ABA 2: SALA DO OUVINTE ==================== -->
-    <section class="tab-view" id="tab-sala-ouvinte">
+    <!-- ==================== ABA 2: SINTONIZAR ==================== -->
+    <section class="tab-view" id="tab-sintonizar">
       <div class="subpage-wrap">
         <div class="card mini-header">
-          <div class="mini-header-left">
-            <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08a6.993 6.993 0 0 0 5.91-5.78c.1-.6-.39-1.14-1-1.14z"/></svg>
-            <div>
-              <div class="mini-header-title">SALA DO OUVINTE</div>
-              <div class="mini-header-sub">Rádio online 432Hz + Chat ao vivo</div>
-            </div>
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08a6.993 6.993 0 0 0 5.91-5.78c.1-.6-.39-1.14-1-1.14z"/></svg>
+          <div>
+            <div class="mini-header-title">RÁDIO RANZINZA</div>
+            <div class="mini-header-sub">Sintonizador 432Hz Studio</div>
           </div>
-          <span class="live-pill">● LIVE</span>
         </div>
 
         <div class="card tuner-card">
-          <div class="tuner-top-row">
-            <div class="tuner-track-box">
-              <span class="freq-badge" id="tunerStateLabel">● AGUARDANDO SINTONIA • 432 Hz</span>
-              <div class="now-track-name" id="tunerTrackTitle">RÁDIO RANZINZA — 432Hz STUDIO</div>
-            </div>
-            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Play ou parar rádio online">
-              <span id="playBtnIcon">▶</span>
-              <span id="playBtnText">PLAY</span>
-            </button>
+          <span class="freq-badge">● SINAL OFICIAL • 432 Hz</span>
+          <div class="cyan-label" id="tunerStateLabel">PRONTO PARA TRANSMISSÃO</div>
+          <div class="now-track-name" id="tunerTrackTitle">CARREGANDO...</div>
+
+          <div class="player-controls">
+            <button class="ctrl-btn" id="prevTrackBtn" type="button" aria-label="Faixa anterior">⏮</button>
+            <button class="ctrl-btn play-main" id="mainPlayBtn" type="button" aria-label="Play ou Pause">▶</button>
+            <button class="ctrl-btn" id="nextTrackBtn" type="button" aria-label="Próxima faixa">⏭</button>
           </div>
 
           <div class="volume-row">
@@ -744,46 +565,38 @@
           </div>
         </div>
 
-        <div class="room-chat-box">
-          <div class="live-pinned">
-            <span id="pinnedNotice">🎙️ Sala aberta • Comente e reaja ao vivo com a rádio!</span>
-            <button class="host-mini-btn" id="hostModeBtn" type="button">HOST</button>
-          </div>
-
-          <div class="live-feed" id="liveFeed"></div>
-
-          <div class="live-reactions-bar">
-            <button class="react-chip" type="button" data-reaction="💙 432Hz no ar">💙 432Hz</button>
-            <button class="react-chip" type="button" data-reaction="🔥 Som muito forte">🔥 Som Top</button>
-            <button class="react-chip" type="button" data-reaction="🎙️ Mandando um alô">🎙️ Alô</button>
-            <button class="react-chip" type="button" data-reaction="⚡ Conexão total">⚡ Conexão</button>
-          </div>
-
-          <div class="live-inputs-stack">
-            <input class="live-input" id="liveNickInput" type="text" maxlength="20" placeholder="Seu apelido..." />
-            <div class="live-send-row">
-              <input class="live-input" id="liveMsgInput" type="text" maxlength="180" placeholder="Comentar na sala..." />
-              <button class="live-send-btn" id="liveSendBtn" type="button">Enviar</button>
+        <div class="section-title">Canais de Transmissão</div>
+        <div class="channel-list">
+          <div class="channel-item selected" id="channelSeqBtn">
+            <div>
+              <div style="font-weight:bold; font-size:13px;">Emissão Oficial em Sequência</div>
+              <div style="font-size:11px; color:#90a4ae;">Rotação contínua • Acervo Ranzinza</div>
             </div>
+            <span class="live-dot"></span>
+          </div>
+          <div class="channel-item" id="channelShuffleBtn">
+            <div>
+              <div style="font-weight:bold; font-size:13px;">Modo Aleatório Studio</div>
+              <div style="font-size:11px; color:#90a4ae;">Mistura automática de faixas</div>
+            </div>
+            <span style="color:#00e5ff; font-size:11px; font-weight:bold;">MIX</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABA 3: BIBLIOTECA (INFORMATIVA) ==================== -->
+    <!-- ==================== ABA 3: BIBLIOTECA ==================== -->
     <section class="tab-view" id="tab-biblioteca">
       <div class="subpage-wrap">
         <div class="card mini-header">
-          <div class="mini-header-left">
-            <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-            <div>
-              <div class="mini-header-title">BIBLIOTECA</div>
-              <div class="mini-header-sub">Catálogo informativo da rádio</div>
-            </div>
+          <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          <div>
+            <div class="mini-header-title">BIBLIOTECA OFICIAL</div>
+            <div class="mini-header-sub">Masterização de alta fidelidade</div>
           </div>
         </div>
 
-        <div class="section-title">Repertório Oficial</div>
+        <div class="section-title">Playlist Rádio Ranzinza</div>
         <div class="playlist-scroll" id="playlistContainer"></div>
       </div>
     </section>
@@ -792,69 +605,53 @@
     <section class="tab-view" id="tab-perfil">
       <div class="subpage-wrap">
         <div class="card mini-header">
-          <div class="mini-header-left">
-            <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-            <div>
-              <div class="mini-header-title">PERFIL & CONTATO</div>
-              <div class="mini-header-sub">Rádio Ranzinza • 432Hz Studio</div>
-            </div>
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+          <div>
+            <div class="mini-header-title">PERFIL & ESTÚDIO</div>
+            <div class="mini-header-sub">Rádio Ranzinza • 432Hz</div>
           </div>
         </div>
 
-        <div class="profile-scroll">
-          <div class="card profile-hero">
-            <img class="profile-avatar auto-asset" data-name="imagem_robo" alt="Avatar Ranzinza" />
-            <div>
-              <div style="font-weight:bold; font-size:14.5px;">Leandro Caires Lopes</div>
-              <div style="font-size:11px; color:#00e5ff; margin-top:2px;">RANZINZA • PIconceito</div>
-              <div style="font-size:10.5px; color:#90a4ae; margin-top:2px;">Dourados — Mato Grosso do Sul</div>
-            </div>
+        <div class="card profile-hero">
+          <img class="profile-avatar auto-asset" data-name="imagem_robo" alt="Avatar Ranzinza" />
+          <div>
+            <div style="font-weight:bold; font-size:15px;">RANZINZA</div>
+            <div style="font-size:11.5px; color:#00e5ff; margin-top:2px;">432Hz Studio • Produção Autoral</div>
+            <div style="font-size:11px; color:#90a4ae; margin-top:4px;">Emissão independente de alta fidelidade</div>
           </div>
+        </div>
 
-          <div class="stat-grid">
-            <div class="stat-box">
-              <div class="stat-num">432 Hz</div>
-              <div class="stat-desc">Afinação Studio</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-num" id="totalTracksCount">0 Faixas</div>
-              <div class="stat-desc">No Catálogo</div>
-            </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">432 Hz</div>
+            <div class="stat-desc">Afinação Studio</div>
           </div>
+          <div class="stat-box">
+            <div class="stat-num" id="totalTracksCount">0 Faixas</div>
+            <div class="stat-desc">No Catálogo</div>
+          </div>
+        </div>
 
-          <div class="card">
-            <div class="cyan-label">Informações de Contato</div>
-            <div class="info-list">
-              <div class="info-row">
-                <span class="info-key">Responsável / Artista</span>
-                <span class="info-val">Leandro Caires Lopes (RANZINZA)</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">E-mail de Contato</span>
-                <span class="info-val">leandrocaires2026@gmail.com</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Telefone / WhatsApp</span>
-                <span class="info-val">67 996576211</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Localização</span>
-                <span class="info-val">Dourados — MS, Brasil</span>
-              </div>
-            </div>
+        <div class="card">
+          <div class="cyan-label" style="margin-bottom:8px;">Preferências do Player</div>
+          <div class="setting-row">
+            <span>Reprodução contínua</span>
+            <button class="toggle-pill" id="autoNextToggle" type="button">ATIVADO</button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Toast de feedback -->
     <div class="toast-status" id="playerStatus"></div>
 
+    <!-- Barra inferior fixa em todas as abas -->
     <div class="panel-bottom-box"></div>
     <div class="bottom-bar-icons">
       <div class="nav-icon-slot active-tab" data-tab-icon="home">
         <img class="auto-asset" data-name="icone_home" alt="Início" />
       </div>
-      <div class="nav-icon-slot" data-tab-icon="sala">
+      <div class="nav-icon-slot" data-tab-icon="sintonizar">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
           <circle cx="12" cy="12" r="3.2" fill="#ffffff" stroke="none"/>
           <path d="M7.8 8.2a6 6 0 0 0 0 7.6"/>
@@ -866,22 +663,24 @@
       <div class="nav-icon-slot" data-tab-icon="biblioteca">
         <img class="auto-asset" data-name="icone_biblioteca" alt="Biblioteca" />
       </div>
-      <div class="nav-icon-slot" data-link="perfil" data-tab-icon="perfil">
+      <div class="nav-icon-slot" data-tab-icon="perfil">
         <svg viewBox="0 0 24 24" fill="#ffffff">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
         </svg>
       </div>
     </div>
 
+    <!-- Áreas clicáveis das 4 abas -->
     <button class="nav-hitbox" id="btnHome" type="button" aria-label="Início"></button>
-    <button class="nav-hitbox" id="btnSalaOuvinte" type="button" aria-label="Sala do Ouvinte"></button>
+    <button class="nav-hitbox" id="btnSintonizar" type="button" aria-label="Sintonizar"></button>
     <button class="nav-hitbox" id="btnBiblioteca" type="button" aria-label="Biblioteca"></button>
     <button class="nav-hitbox" id="btnPerfil" type="button" aria-label="Perfil"></button>
 
-    <audio id="radioAudio" preload="auto" playsinline></audio>
+    <audio id="radioAudio" preload="none"></audio>
   </div>
 
   <script>
+    /* 1. Carregamento automático das imagens da pasta assets */
     const ASSETS_URL = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza-app-mobile/main/assets";
     const exts = ["svg", "png", "jpg", "jpeg", "webp"];
 
@@ -899,9 +698,10 @@
       });
     });
 
+    /* 2. Alternância entre as 4 abas */
     const tabs = {
       home: document.getElementById("tab-home"),
-      sala: document.getElementById("tab-sala-ouvinte"),
+      sintonizar: document.getElementById("tab-sintonizar"),
       biblioteca: document.getElementById("tab-biblioteca"),
       perfil: document.getElementById("tab-perfil")
     };
@@ -916,84 +716,24 @@
     }
 
     document.getElementById("btnHome").addEventListener("click", () => switchTab("home"));
-    document.getElementById("btnSalaOuvinte").addEventListener("click", () => {
-      switchTab("sala");
-      scrollLiveFeedBottom();
-    });
+    document.getElementById("btnSintonizar").addEventListener("click", () => switchTab("sintonizar"));
     document.getElementById("btnBiblioteca").addEventListener("click", () => switchTab("biblioteca"));
     document.getElementById("btnPerfil").addEventListener("click", () => switchTab("perfil"));
 
-    /* Repositório das músicas: https://github.com/leandrocaires2026-arc/radio-ranzinza */
-    const RADIO_BASE_URL = "https://leandrocaires2026-arc.github.io/radio-ranzinza/";
-    const RADIO_INDEX_URL = `${RADIO_BASE_URL}index.html`;
+    /* 3. Catálogo MP3 carregado do playlist.json */
+    const PLAYLIST_JSON_URL = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main/playlist.json";
+    let AUDIO_BASE = "https://raw.githubusercontent.com/leandrocaires2026-arc/radio-ranzinza/main";
+    let tracks = [];
 
-    const catalogoInformativo = [
-      { title: "A Chave", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Agua Rasa", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Ainda Amo Te Conhecer", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "All That Is Mine", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Always Been With You", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Aquele Sonho (Pop)", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Became Just One", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Bride To The Feeling", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Burning Fire", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Diviny Made Flesh", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Down In This Obsession", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Entre a Coragem e o Medo", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Entre o Te Amo e o Te Adoro", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Eros", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Escolha", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Eu Não Quero Ter Razão", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Event Horizon", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Everything I Give (Remix)", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Forever We Glow", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Gentele Strom", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Hacking Shot", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "In Life's Illusion", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Lado a Lado", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Masterpiece (Parte 2)", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Me Cansei Do Seu Tanto Faz", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Me Diz Por Que Você Sumiu Assim", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Meio Louco Por Você", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Navegantes", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Nostalgia", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Não Importa o Lugar", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Não Me Procure Mais", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Persistence", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Raizes e Consequencias", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Se Você Ligar....", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Sem Limites Pra Amar (Electric Guitar Remix)", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Sem Querer Amei Você", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Soul's Essential Food", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Spinning Through", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Start The Joy (Uplifting)", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Streamside Comfort", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Streamside Glow", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Streamside Relief", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Streamside Rest", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "The Price Is Paid", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Tomorrow I Try Again", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Um Bom Lugar Pra Se Morar", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Uma Aposta Ruim", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Uma Mulher Fatal", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Volta Logo Pra Mim", artist: "RANZINZA", block: "432Hz Studio" },
-      { title: "Who Is This Stranger", artist: "RANZINZA", block: "432Hz Studio" }
-    ];
-
-    let isRadioPlaying = false;
-    let wakeLockSentinel = null;
-    let gradeDaRadio = [];
-    let indiceAtualGrade = 0;
-    let faixaAtualNome = "RÁDIO RANZINZA — 432Hz STUDIO";
-    let jingleTimeoutId = null;
+    let currentIndex = 0;
+    let autoNext = true;
+    let shuffleMode = false;
 
     const audio = document.getElementById("radioAudio");
     const statusEl = document.getElementById("playerStatus");
     const tunerTrackTitle = document.getElementById("tunerTrackTitle");
     const tunerStateLabel = document.getElementById("tunerStateLabel");
     const mainPlayBtn = document.getElementById("mainPlayBtn");
-    const playBtnIcon = document.getElementById("playBtnIcon");
-    const playBtnText = document.getElementById("playBtnText");
     const playlistContainer = document.getElementById("playlistContainer");
     const totalTracksCountEl = document.getElementById("totalTracksCount");
     let toastTimer;
@@ -1005,260 +745,126 @@
       toastTimer = setTimeout(() => statusEl.classList.remove("show"), 2600);
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function atualizarContadorFaixas() {
+      if (totalTracksCountEl) {
+        totalTracksCountEl.textContent = `${tracks.length} Faixas`;
+      }
     }
 
-    function atualizarMediaSessionAndroid() {
-      if (!("mediaSession" in navigator)) return;
+    function renderPlaylist() {
+      playlistContainer.innerHTML = "";
+      if (!tracks.length) {
+        playlistContainer.innerHTML = `<div class="track-sub">Nenhuma faixa carregada.</div>`;
+        return;
+      }
+      tracks.forEach((track, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "track-item" + (idx === currentIndex ? " playing" : "");
+        btn.innerHTML = `
+          <div class="track-info">
+            <span class="track-title">${track.title}</span>
+            <span class="track-sub">${track.block || "Rádio Ranzinza"} • 432Hz Studio</span>
+          </div>
+          <span class="track-badge">${idx === currentIndex && !audio.paused ? "NO AR" : "TOCAR"}</span>
+        `;
+        btn.addEventListener("click", () => playTrack(idx));
+        playlistContainer.appendChild(btn);
+      });
+    }
+
+    function updatePlayerUI() {
+      if (!tracks.length) {
+        tunerTrackTitle.textContent = "SEM FAIXAS";
+        atualizarContadorFaixas();
+        renderPlaylist();
+        return;
+      }
+      const current = tracks[currentIndex];
+      tunerTrackTitle.textContent = current.title;
+      const isPlaying = !audio.paused && !!audio.src;
+      mainPlayBtn.textContent = isPlaying ? "⏸" : "▶";
+      tunerStateLabel.textContent = isPlaying ? "EMISSÃO OFICIAL NO AR" : "TRANSMISSÃO PAUSADA";
+      atualizarContadorFaixas();
+      renderPlaylist();
+    }
+
+    async function playTrack(idx) {
+      if (!tracks.length) return;
+      currentIndex = (idx + tracks.length) % tracks.length;
+      const track = tracks[currentIndex];
+      const baseLimpa = AUDIO_BASE.replace(/\/+$/, "");
+      audio.src = `${baseLimpa}/${encodeURIComponent(track.file)}`;
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: faixaAtualNome,
-          artist: "RANZINZA",
-          album: "Rádio Ranzinza • 432Hz"
-        });
-        navigator.mediaSession.playbackState = isRadioPlaying ? "playing" : "paused";
-        navigator.mediaSession.setActionHandler("play", () => {
-          if (!isRadioPlaying) playRadioOnline();
-        });
-        navigator.mediaSession.setActionHandler("pause", () => {
-          if (isRadioPlaying) stopRadioOnline();
-        });
+        await audio.play();
+        showToast(`Tocando: ${track.title}`);
       } catch {
-        /* Ignora se o WebView não suportar algum metadado */
+        showToast("Erro ao carregar faixa");
       }
+      updatePlayerUI();
     }
 
-    async function solicitarWakeLock() {
-      if ("wakeLock" in navigator && !wakeLockSentinel) {
+    async function togglePlayPause() {
+      if (!tracks.length) return;
+      if (!audio.src) {
+        await playTrack(currentIndex);
+        return;
+      }
+      if (audio.paused) {
         try {
-          wakeLockSentinel = await navigator.wakeLock.request("screen");
-          wakeLockSentinel.addEventListener("release", () => {
-            wakeLockSentinel = null;
-          });
+          await audio.play();
+          showToast(`Tocando: ${tracks[currentIndex].title}`);
         } catch {
-          wakeLockSentinel = null;
+          showToast("Erro ao retomar áudio");
         }
+      } else {
+        audio.pause();
+        showToast("Emissão pausada");
       }
+      updatePlayerUI();
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && isRadioPlaying) {
-        solicitarWakeLock();
+    async function carregarPlaylistApp() {
+      try {
+        const res = await fetch(`${PLAYLIST_JSON_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Falha ao buscar playlist.json");
+        const data = await res.json();
+        if (data.audioBase) AUDIO_BASE = data.audioBase;
+        if (Array.isArray(data.tracks) && data.tracks.length > 0) {
+          tracks = data.tracks;
+          currentIndex = 0;
+        }
+      } catch {
+        showToast("Erro ao carregar playlist.json");
+      }
+      updatePlayerUI();
+    }
+
+    document.getElementById("toggleAudioBtn").addEventListener("click", togglePlayPause);
+    mainPlayBtn.addEventListener("click", togglePlayPause);
+
+    document.getElementById("nextTrackBtn").addEventListener("click", () => {
+      if (!tracks.length) return;
+      const nextIdx = shuffleMode ? Math.floor(Math.random() * tracks.length) : currentIndex + 1;
+      playTrack(nextIdx);
+    });
+
+    document.getElementById("prevTrackBtn").addEventListener("click", () => {
+      if (!tracks.length) return;
+      playTrack(currentIndex - 1);
+    });
+
+    audio.addEventListener("ended", () => {
+      if (!tracks.length) return;
+      if (autoNext) {
+        const nextIdx = shuffleMode ? Math.floor(Math.random() * tracks.length) : currentIndex + 1;
+        playTrack(nextIdx);
+      } else {
+        updatePlayerUI();
       }
     });
 
-    function renderBibliotecaInformativa() {
-      totalTracksCountEl.textContent = `${catalogoInformativo.length} Faixas`;
-      playlistContainer.innerHTML = "";
-      catalogoInformativo.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "track-item";
-        row.innerHTML = `
-          <span class="track-order">#${idx + 1}</span>
-          <div class="track-info">
-            <span class="track-title">${escapeHtml(item.title)}</span>
-            <span class="track-sub">Artista: ${escapeHtml(item.artist)} • ${escapeHtml(item.block)}</span>
-          </div>
-          <span class="track-badge">CATÁLOGO</span>
-        `;
-        playlistContainer.appendChild(row);
-      });
-    }
-
-    function extrairFaixasDoHtml(htmlText) {
-      const regex = /\{\s*title\s*:\s*"([^"]+)"\s*,\s*url\s*:\s*"([^"]+)"(?:\s*,\s*duration\s*:\s*(\d+))?\s*\}/g;
-      const encontradas = [];
-      let match;
-      while ((match = regex.exec(htmlText)) !== null) {
-        encontradas.push({
-          type: "music",
-          title: match[1],
-          url: match[2],
-          duration: Number(match[3]) || 210
-        });
-      }
-      return encontradas;
-    }
-
-    function montarGradeComFaixas(faixasBase) {
-      const fila = [];
-      let contador = 0;
-      faixasBase.forEach((musica) => {
-        fila.push({ type: "music", ...musica });
-        contador += 1;
-        if (contador % 3 === 0) {
-          fila.push({
-            type: "jingle",
-            title: "🎙️ [JINGLE] Rádio Ranzinza — 432Hz",
-            url: "",
-            duration: 12
-          });
-        }
-      });
-      return fila;
-    }
-
-    function calcularIndicePeloHorario(fila) {
-      if (!fila.length) return 0;
-      const agora = new Date();
-      const segundosDesdeMeiaNoite = agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
-      let acumulado = 0;
-      for (let i = 0; i < fila.length; i += 1) {
-        const duracao = fila[i].duration || 210;
-        if (segundosDesdeMeiaNoite >= acumulado && segundosDesdeMeiaNoite < acumulado + duracao) {
-          return i;
-        }
-        acumulado += duracao;
-      }
-      return segundosDesdeMeiaNoite % fila.length;
-    }
-
-    async function carregarGradeDoIndexRadio() {
-      const resp = await fetch(RADIO_INDEX_URL, { cache: "no-store" });
-      if (!resp.ok) {
-        throw new Error(`HTTP ${resp.status}`);
-      }
-      const htmlText = await resp.text();
-      const faixasExtraidas = extrairFaixasDoHtml(htmlText);
-      if (!faixasExtraidas.length) {
-        throw new Error("Nenhuma faixa encontrada no index da rádio");
-      }
-      gradeDaRadio = montarGradeComFaixas(faixasExtraidas);
-      indiceAtualGrade = calcularIndicePeloHorario(gradeDaRadio);
-    }
-
-    function updateRadioUI() {
-      tunerTrackTitle.textContent = faixaAtualNome;
-      if (!isRadioPlaying) {
-        tunerStateLabel.textContent = "● AGUARDANDO SINTONIA • 432 Hz";
-        playBtnIcon.textContent = "▶";
-        playBtnText.textContent = "PLAY";
-      } else {
-        tunerStateLabel.textContent = "● NO AR NA RÁDIO ONLINE • 432 Hz";
-        playBtnIcon.textContent = "■";
-        playBtnText.textContent = "PARAR";
-      }
-      atualizarMediaSessionAndroid();
-    }
-
-    function limparListenersAudio() {
-      audio.oncanplay = null;
-      audio.onloadeddata = null;
-      audio.onerror = null;
-      audio.onended = null;
-      if (jingleTimeoutId) {
-        clearTimeout(jingleTimeoutId);
-        jingleTimeoutId = null;
-      }
-    }
-
-    function tocarFaixaDaGrade(tentativasPuladas = 0) {
-      limparListenersAudio();
-      if (!isRadioPlaying || !gradeDaRadio.length) return;
-
-      if (tentativasPuladas >= gradeDaRadio.length) {
-        showToast("Sem áudio carregado no momento");
-        return;
-      }
-
-      if (indiceAtualGrade >= gradeDaRadio.length) {
-        indiceAtualGrade = 0;
-      }
-
-      const item = gradeDaRadio[indiceAtualGrade];
-      faixaAtualNome = item.title;
-      updateRadioUI();
-
-      if (item.type === "jingle" || !item.url) {
-        jingleTimeoutId = setTimeout(() => {
-          if (!isRadioPlaying) return;
-          indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-          tocarFaixaDaGrade(tentativasPuladas + 1);
-        }, 3500);
-        return;
-      }
-
-      const srcUrl = item.url.startsWith("http") ? item.url : `${RADIO_BASE_URL}${item.url}`;
-      let iniciado = false;
-
-      const tentarIniciar = () => {
-        if (iniciado || !isRadioPlaying) return;
-        iniciado = true;
-        const prom = audio.play();
-        if (prom && typeof prom.catch === "function") {
-          prom.catch(() => {
-            if (!isRadioPlaying) return;
-            indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-            tocarFaixaDaGrade(tentativasPuladas + 1);
-          });
-        }
-      };
-
-      audio.oncanplay = tentarIniciar;
-      audio.onloadeddata = tentarIniciar;
-      audio.onerror = () => {
-        if (!isRadioPlaying) return;
-        indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-        tocarFaixaDaGrade(tentativasPuladas + 1);
-      };
-      audio.onended = () => {
-        if (!isRadioPlaying) return;
-        indiceAtualGrade = (indiceAtualGrade + 1) % gradeDaRadio.length;
-        tocarFaixaDaGrade(0);
-      };
-
-      audio.src = srcUrl;
-      audio.load();
-    }
-
-    async function playRadioOnline() {
-      try {
-        if (!gradeDaRadio.length) {
-          await carregarGradeDoIndexRadio();
-        }
-      } catch {
-        isRadioPlaying = false;
-        updateRadioUI();
-        showToast("Ative o GitHub Pages em radio-ranzinza");
-        return;
-      }
-
-      isRadioPlaying = true;
-      await solicitarWakeLock();
-      tocarFaixaDaGrade(0);
-      showToast(`Faixa: ${faixaAtualNome}`);
-    }
-
-    function stopRadioOnline() {
-      isRadioPlaying = false;
-      limparListenersAudio();
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-      if (wakeLockSentinel) {
-        wakeLockSentinel.release().catch(() => {});
-        wakeLockSentinel = null;
-      }
-      updateRadioUI();
-      showToast("Rádio pausada");
-    }
-
-    async function toggleRadioTransmission() {
-      if (!isRadioPlaying) {
-        await playRadioOnline();
-      } else {
-        stopRadioOnline();
-      }
-    }
-
-    document.getElementById("toggleAudioBtn").addEventListener("click", toggleRadioTransmission);
-    mainPlayBtn.addEventListener("click", toggleRadioTransmission);
-
+    /* Controles de volume e modos */
     const volumeSlider = document.getElementById("volumeSlider");
     const volPercent = document.getElementById("volPercent");
     volumeSlider.addEventListener("input", (e) => {
@@ -1266,174 +872,31 @@
       volPercent.textContent = `${Math.round(audio.volume * 100)}%`;
     });
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCqnt1IvGA-UN-EUzoMQharvNxwjQCWcBE",
-      authDomain: "radio-ranzinza.firebaseapp.com",
-      projectId: "radio-ranzinza",
-      storageBucket: "radio-ranzinza.firebasestorage.app",
-      messagingSenderId: "586263777232",
-      appId: "1:586263777232:web:172599d5f12f44fea573d5",
-      measurementId: "G-YM3783SPZE"
-    };
+    const channelSeqBtn = document.getElementById("channelSeqBtn");
+    const channelShuffleBtn = document.getElementById("channelShuffleBtn");
 
-    let dbLive = null;
-    try {
-      const appInstance = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-      dbLive = firebase.firestore(appInstance);
-    } catch {
-      dbLive = null;
-    }
-
-    const liveFeed = document.getElementById("liveFeed");
-    const liveNickInput = document.getElementById("liveNickInput");
-    const liveMsgInput = document.getElementById("liveMsgInput");
-    const liveSendBtn = document.getElementById("liveSendBtn");
-    const hostModeBtn = document.getElementById("hostModeBtn");
-    const pinnedNotice = document.getElementById("pinnedNotice");
-
-    let isHostAuthenticated = false;
-    let localLiveMessages = [
-      {
-        autor: "📻 Rádio Ranzinza (Host)",
-        texto: "Bem-vindo à Sala do Ouvinte! Dê play para sintonizar a rádio online a 432Hz.",
-        isHost: true
-      }
-    ];
-
-    function scrollLiveFeedBottom() {
-      requestAnimationFrame(() => {
-        liveFeed.scrollTop = liveFeed.scrollHeight;
-      });
-    }
-
-    function renderLiveMessages(list) {
-      liveFeed.innerHTML = "";
-      list.forEach((msg) => {
-        const div = document.createElement("div");
-        div.className = "live-msg" + (msg.isHost ? " host-msg" : "");
-        const badge = msg.isHost
-          ? `<span class="live-tag">HOST</span>`
-          : `<span class="live-tag">OUVINTE</span>`;
-        div.innerHTML = `
-          <div class="live-msg-top">
-            <span class="live-author">${escapeHtml(msg.autor)}</span>
-            ${badge}
-          </div>
-          <div>${escapeHtml(msg.texto)}</div>
-        `;
-        liveFeed.appendChild(div);
-      });
-      scrollLiveFeedBottom();
-    }
-
-    function iniciarListenerChatLive() {
-      renderLiveMessages(localLiveMessages);
-      if (!dbLive) return;
-
-      try {
-        dbLive
-          .collection("chat_live")
-          .orderBy("createdAt", "desc")
-          .limit(35)
-          .onSnapshot((snapshot) => {
-            const remoteMsgs = [];
-            snapshot.forEach((doc) => {
-              const d = doc.data() || {};
-              if (d.autor && d.texto) {
-                remoteMsgs.push({
-                  autor: d.autor,
-                  texto: d.texto,
-                  isHost: Boolean(d.isHost)
-                });
-              }
-            });
-            remoteMsgs.reverse();
-            if (remoteMsgs.length > 0) {
-              localLiveMessages = remoteMsgs;
-              renderLiveMessages(localLiveMessages);
-            }
-          }, () => {
-            renderLiveMessages(localLiveMessages);
-          });
-      } catch {
-        renderLiveMessages(localLiveMessages);
-      }
-    }
-
-    async function publicarNoChatLive(textoDireto = "") {
-      const texto = (textoDireto || liveMsgInput.value || "").trim();
-      if (!texto) return;
-
-      const nickDigitado = (liveNickInput.value || "").trim();
-      const autorFinal = isHostAuthenticated
-        ? "📻 Rádio Ranzinza (Host)"
-        : (nickDigitado || "Ouvinte");
-
-      const novaMsg = {
-        autor: autorFinal,
-        texto,
-        isHost: isHostAuthenticated,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      };
-
-      if (!textoDireto) {
-        liveMsgInput.value = "";
-      }
-
-      if (isHostAuthenticated) {
-        pinnedNotice.textContent = `📌 Host: ${texto}`;
-      }
-
-      localLiveMessages = [...localLiveMessages.slice(-34), {
-        autor: novaMsg.autor,
-        texto: novaMsg.texto,
-        isHost: novaMsg.isHost
-      }];
-      renderLiveMessages(localLiveMessages);
-
-      if (dbLive) {
-        try {
-          await dbLive.collection("chat_live").add(novaMsg);
-        } catch {
-          showToast("Mensagem exibida na sala");
-        }
-      }
-    }
-
-    hostModeBtn.addEventListener("click", () => {
-      if (isHostAuthenticated) {
-        isHostAuthenticated = false;
-        hostModeBtn.textContent = "HOST";
-        showToast("Modo Host desativado");
-        return;
-      }
-      const senha = prompt("Digite a senha do Host do estúdio:");
-      if (senha === "ranzinza11235813") {
-        isHostAuthenticated = true;
-        hostModeBtn.textContent = "HOST ON";
-        showToast("Modo Host ativado no chat");
-      } else if (senha !== null) {
-        showToast("Senha de Host inválida");
-      }
+    channelSeqBtn.addEventListener("click", () => {
+      shuffleMode = false;
+      channelSeqBtn.classList.add("selected");
+      channelShuffleBtn.classList.remove("selected");
+      showToast("Modo: Sequência Oficial");
     });
 
-    document.querySelectorAll(".react-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        publicarNoChatLive(chip.dataset.reaction || "");
-      });
+    channelShuffleBtn.addEventListener("click", () => {
+      shuffleMode = true;
+      channelShuffleBtn.classList.add("selected");
+      channelSeqBtn.classList.remove("selected");
+      showToast("Modo: Aleatório Studio");
     });
 
-    liveSendBtn.addEventListener("click", () => publicarNoChatLive());
-    liveMsgInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        publicarNoChatLive();
-      }
+    const autoNextToggle = document.getElementById("autoNextToggle");
+    autoNextToggle.addEventListener("click", () => {
+      autoNext = !autoNext;
+      autoNextToggle.textContent = autoNext ? "ATIVADO" : "DESATIVADO";
+      autoNextToggle.classList.toggle("off", !autoNext);
     });
 
-    renderBibliotecaInformativa();
-    updateRadioUI();
-    iniciarListenerChatLive();
+    carregarPlaylistApp();
   </script>
 </body>
 </html>
